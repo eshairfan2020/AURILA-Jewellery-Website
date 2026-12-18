@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Jost", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Palette: ivory / blush surfaces, plum-charcoal ink, muted mauve, warm gold */
+  --color-cream: #fdfaf8;
+  --color-blush: #f1e2e1;
+  --color-blush-deep: #e7d0ce;
+  --color-mauve: #c0b2b5;
+  --color-plum: #5b4b8a;
+  --color-gold: #a67c4d;
+  --color-gold-deep: #8a6539;
+  --color-ink: #2b2331;
+  --color-ink-soft: #5c5166;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-blush text-ink;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.34em] text-gold;
+  }
+
+  .display-title {
+    @apply font-display text-4xl leading-[1.08] text-ink md:text-5xl;
+  }
+
+  .input-base {
+    @apply w-full rounded-full border border-blush-deep bg-white px-5 py-3 text-sm text-ink placeholder:text-mauve transition focus:border-gold focus:outline-none;
+  }
+}
