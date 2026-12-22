@@ -4,16 +4,17 @@
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Jost", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  /* Palette: ivory / blush surfaces, plum-charcoal ink, muted mauve, warm gold */
-  --color-cream: #fdfaf8;
-  --color-blush: #f1e2e1;
-  --color-blush-deep: #e7d0ce;
-  --color-mauve: #c0b2b5;
-  --color-plum: #5b4b8a;
-  --color-gold: #a67c4d;
-  --color-gold-deep: #8a6539;
-  --color-ink: #2b2331;
-  --color-ink-soft: #5c5166;
+  /* Palette: deep black surfaces, champagne-gold accents, warm ivory ink (from the logo) */
+  --color-cream: #0a0806;
+  --color-blush: #15110c;
+  --color-blush-deep: #3b2e1c;
+  --color-mauve: #a8957a;
+  --color-plum: #e6cb98;
+  --color-gold: #d4af6e;
+  --color-gold-deep: #b08c48;
+  --color-ink: #f5e9d2;
+  --color-ink-soft: #b9a88e;
+  --color-noir: #0a0806;
 }
 
 @layer base {
@@ -26,7 +27,7 @@
   }
 
   ::selection {
-    @apply bg-blush text-ink;
+    @apply bg-gold text-noir;
   }
 
   :focus-visible {
@@ -51,6 +52,14 @@
   }
 
   .input-base {
-    @apply w-full rounded-full border border-blush-deep bg-white px-5 py-3 text-sm text-ink placeholder:text-mauve transition focus:border-gold focus:outline-none;
+    @apply w-full rounded-full border border-blush-deep bg-blush px-5 py-3 text-sm text-ink placeholder:text-mauve transition focus:border-gold focus:outline-none;
+  }
+
+  /* Fine film grain for photo cards. */
+  .grain {
+    opacity: 0.08;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
   }
 }

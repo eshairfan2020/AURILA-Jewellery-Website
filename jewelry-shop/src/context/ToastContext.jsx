@@ -48,7 +48,7 @@ export function ToastProvider({ children }) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 8, scale: 0.96 }}
                 transition={{ duration: 0.24, ease: 'easeOut' }}
-                className="pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-full border border-blush-deep bg-white/95 px-4 py-3 shadow-lg shadow-ink/5 backdrop-blur"
+                className="pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-full border border-blush-deep bg-blush/95 px-4 py-3 shadow-lg shadow-noir/5 backdrop-blur"
               >
                 <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-blush text-gold">
                   <Icon size={14} aria-hidden="true" />

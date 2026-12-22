@@ -103,7 +103,7 @@ export default function ChatWindow({ variant = 'panel', seedText = '' }) {
               key={suggestion}
               type="button"
               onClick={() => send(suggestion)}
-              className="rounded-full border border-blush-deep bg-white px-3 py-1.5 text-xs text-ink-soft transition hover:border-gold hover:text-gold"
+              className="rounded-full border border-blush-deep bg-blush px-3 py-1.5 text-xs text-ink-soft transition hover:border-gold hover:text-gold"
             >
               {suggestion}
             </button>
@@ -121,10 +121,10 @@ export default function ChatWindow({ variant = 'panel', seedText = '' }) {
           isPage ? 'px-1 py-5' : 'px-4 py-3',
         )}
       >
-        <div className="flex items-center gap-2 rounded-full border border-blush-deep bg-white px-4 py-2 focus-within:border-gold">
+        <div className="flex items-center gap-2 rounded-full border border-blush-deep bg-blush px-4 py-2 focus-within:border-gold">
           <Sparkles size={15} className="shrink-0 text-gold" aria-hidden="true" />
           <label htmlFor={isPage ? 'stylist-input-page' : 'stylist-input-panel'} className="sr-only">
-            Message Aurelia
+            Message Ember
           </label>
           <input
             id={isPage ? 'stylist-input-page' : 'stylist-input-panel'}
@@ -143,7 +143,7 @@ export default function ChatWindow({ variant = 'panel', seedText = '' }) {
           </button>
         </div>
         <p className={cn('text-center text-[10px] tracking-wide text-mauve', isPage ? 'mt-3' : 'mt-2')}>
-          Aurelia offers style suggestions, not gemological or investment advice.
+          Ember offers style suggestions, not gemological or investment advice.
         </p>
       </form>
     </div>

@@ -8,11 +8,17 @@ export function CartProvider({ children }) {
   const [items, setItems] = useLocalStorage('aurelia.cart', [])
   const { showToast } = useToast()
 
+  const sameLine = (item, id, size, metalTone, design) =>
+    item.id === id &&
+    (item.size ?? null) === size &&
+    (item.metalTone ?? null) === metalTone &&
+    (item.design ?? null) === design
+
   const addItem = useCallback(
-    (product, { quantity = 1, size = null, metalTone = null } = {}) => {
+    (product, { quantity = 1, size = null, metalTone = null, design = null } = {}) => {
       setItems((current) => {
-        const index = current.findIndex(
-          (item) => item.id === product.id && item.size === size && item.metalTone === metalTone,
+        const index = current.findIndex((item) =>
+          sameLine(item, product.id, size, metalTone, design),
         )
         if (index > -1) {
           const next = [...current]
@@ -30,18 +36,19 @@ export function CartProvider({ children }) {
             quantity,
             size,
             metalTone,
+            design,
           },
         ]
       })
-      showToast(`${product.name} added to your bag`, 'success')
+      showToast(`${product.name}${design ? ` – ${design}` : ''} added to your bag`, 'success')
     },
     [setItems, showToast],
   )
 
   const removeItem = useCallback(
-    (id, size = null, metalTone = null) => {
+    (id, size = null, metalTone = null, design = null) => {
       setItems((current) =>
-        current.filter((item) => !(item.id === id && item.size === size && item.metalTone === metalTone)),
+        current.filter((item) => !sameLine(item, id, size, metalTone, design)),
       )
       showToast('Removed from your bag', 'info')
     },
@@ -49,13 +56,11 @@ export function CartProvider({ children }) {
   )
 
   const updateQuantity = useCallback(
-    (id, quantity, size = null, metalTone = null) => {
+    (id, quantity, size = null, metalTone = null, design = null) => {
       if (quantity < 1) return
       setItems((current) =>
         current.map((item) =>
-          item.id === id && item.size === size && item.metalTone === metalTone
-            ? { ...item, quantity }
-            : item,
+          sameLine(item, id, size, metalTone, design) ? { ...item, quantity } : item,
         ),
       )
     },

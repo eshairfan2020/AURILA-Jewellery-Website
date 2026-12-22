@@ -17,8 +17,14 @@ export default function ProductCard({ product, index = 0 }) {
   const saved = has(product.id)
   const hasDiscount = product.oldPrice && product.oldPrice > product.price
 
+  const needsDesign = product.designs?.length > 0
+
   const handleAdd = () => {
     if (!product.inStock || justAdded) return
+    if (needsDesign) {
+      openQuickView(product)
+      return
+    }
     addItem(product)
     setJustAdded(true)
     window.setTimeout(() => setJustAdded(false), 1600)
@@ -58,17 +64,17 @@ export default function ProductCard({ product, index = 0 }) {
         {/* Badges */}
         <div className="pointer-events-none absolute left-3 top-3 flex flex-col gap-1.5">
           {product.newArrival && (
-            <span className="rounded-full bg-plum px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-white">
+            <span className="rounded-full bg-plum px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-noir">
               New
             </span>
           )}
           {hasDiscount && (
-            <span className="rounded-full bg-gold px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-white">
+            <span className="rounded-full bg-gold px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-noir">
               Sale
             </span>
           )}
           {!product.inStock && (
-            <span className="rounded-full bg-ink/85 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-white">
+            <span className="rounded-full bg-noir/80 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-ink">
               Sold out
             </span>
           )}
@@ -80,7 +86,7 @@ export default function ProductCard({ product, index = 0 }) {
           onClick={() => toggle(product)}
           aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
           aria-pressed={saved}
-          className="absolute right-3 top-3 flex size-10 items-center justify-center rounded-full bg-white/85 text-ink backdrop-blur transition hover:bg-white hover:text-gold"
+          className="absolute right-3 top-3 flex size-10 items-center justify-center rounded-full bg-blush/85 text-ink backdrop-blur transition hover:bg-blush hover:text-gold"
         >
           <motion.span
             key={saved ? 'saved' : 'unsaved'}
@@ -97,7 +103,7 @@ export default function ProductCard({ product, index = 0 }) {
           <button
             type="button"
             onClick={() => openQuickView(product)}
-            className="pointer-events-auto flex size-10 items-center justify-center rounded-full bg-white/90 text-ink backdrop-blur transition hover:bg-white max-sm:hidden"
+            className="pointer-events-auto flex size-10 items-center justify-center rounded-full bg-blush/90 text-ink backdrop-blur transition hover:bg-blush max-sm:hidden"
             aria-label={`Quick view ${product.name}`}
           >
             <Eye size={16} />
@@ -129,7 +135,7 @@ export default function ProductCard({ product, index = 0 }) {
                   className="flex items-center gap-1.5"
                 >
                   <ShoppingBag size={13} className="max-sm:hidden" aria-hidden="true" />
-                  {product.inStock ? 'Add to Bag' : 'Sold Out'}
+                  {!product.inStock ? 'Sold Out' : needsDesign ? 'Choose Design' : 'Add to Bag'}
                 </motion.span>
               )}
             </AnimatePresence>

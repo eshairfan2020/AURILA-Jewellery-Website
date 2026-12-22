@@ -17,6 +17,8 @@ import About from './pages/About'
 import Contact from './pages/Contact'
 import Wishlist from './pages/Wishlist'
 import Cart from './pages/Cart'
+import Checkout from './pages/Checkout'
+import OrderConfirmation from './pages/OrderConfirmation'
 import EmptyState from './components/ui/EmptyState'
 import Button from './components/ui/Button'
 
@@ -50,6 +52,8 @@ export default function App() {
                     <Route path="/contact" element={<Contact />} />
                     <Route path="/wishlist" element={<Wishlist />} />
                     <Route path="/cart" element={<Cart />} />
+                    <Route path="/checkout" element={<Checkout />} />
+                    <Route path="/order/:id" element={<OrderConfirmation />} />
                     <Route
                       path="*"
                       element={

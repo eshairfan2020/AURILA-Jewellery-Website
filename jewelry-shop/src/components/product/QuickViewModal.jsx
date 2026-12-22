@@ -16,6 +16,8 @@ function QuickViewPanel({ product, onClose }) {
   const { addItem } = useCart()
   const { has, toggle } = useWishlist()
   const [quantity, setQuantity] = useState(1)
+  const [design, setDesign] = useState(null)
+  const designs = product.designs?.length ? product.designs : null
   const saved = has(product.id)
 
   return (
@@ -44,6 +46,29 @@ function QuickViewPanel({ product, onClose }) {
           <dd className="mt-1 text-ink">{product.gemstone}</dd>
         </div>
       </dl>
+
+      {designs && (
+        <fieldset>
+          <legend className="text-[10px] uppercase tracking-[0.2em] text-mauve">Choose your design</legend>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {designs.map((option) => (
+              <button
+                key={option}
+                type="button"
+                onClick={() => setDesign(option)}
+                aria-pressed={design === option}
+                className={`rounded-full border px-3 py-1.5 text-xs transition ${
+                  design === option
+                    ? 'border-gold bg-gold text-noir'
+                    : 'border-blush-deep bg-blush text-ink hover:border-gold'
+                }`}
+              >
+                {option}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      )}
 
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-3 rounded-full border border-blush-deep px-4 py-2">
@@ -81,13 +106,13 @@ function QuickViewPanel({ product, onClose }) {
       <div className="mt-1 flex flex-col gap-3">
         <Button
           variant="gold"
-          disabled={!product.inStock}
+          disabled={!product.inStock || (designs && !design)}
           onClick={() => {
-            addItem(product, { quantity })
+            addItem(product, { quantity, design })
             onClose()
           }}
         >
-          {product.inStock ? 'Add to Bag' : 'Sold Out'}
+          {!product.inStock ? 'Sold Out' : designs && !design ? 'Select a Design' : 'Add to Bag'}
         </Button>
         <Button
           variant="outline"
@@ -103,7 +128,7 @@ function QuickViewPanel({ product, onClose }) {
       <Link
         to={`/ai-stylist?product=${product.id}`}
         onClick={onClose}
-        className="text-center text-xs uppercase tracking-[0.2em] text-gold underline underline-offset-4 transition hover:text-gold-deep"
+        className="text-center text-xs uppercase tracking-[0.2em] text-gold underline underline-offset-4 transition hover:text-gold"
       >
         Ask the AI stylist about this piece
       </Link>
@@ -139,7 +164,7 @@ export default function QuickViewModal() {
             type="button"
             aria-label="Close quick view"
             onClick={close}
-            className="absolute inset-0 bg-ink/45 backdrop-blur-sm"
+            className="absolute inset-0 bg-noir/70 backdrop-blur-sm"
           />
 
           <motion.div
@@ -156,7 +181,7 @@ export default function QuickViewModal() {
               type="button"
               onClick={close}
               aria-label="Close quick view"
-              className="absolute right-4 top-4 z-10 flex size-9 items-center justify-center rounded-full bg-white/90 text-ink transition hover:bg-white"
+              className="absolute right-4 top-4 z-10 flex size-9 items-center justify-center rounded-full bg-blush/90 text-ink transition hover:bg-blush"
             >
               <X size={16} />
             </button>

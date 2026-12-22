@@ -1,5 +1,5 @@
 /**
- * Aurelia AI Stylist — local rule-based recommendation engine.
+ * Ember AI Stylist — local rule-based recommendation engine.
  *
  * Works entirely on the mock catalogue so the experience is fully functional
  * offline. When you are ready to add a real model, keep this file's public API
@@ -256,7 +256,7 @@ export function composeReply(profile) {
 }
 
 export const WELCOME_MESSAGE = {
-  text: 'Hi, I’m Aurelia, your personal jewellery stylist. Tell me about the occasion, your budget, or the look you want to create.',
+  text: 'Hi, I’m Ember, your personal jewellery stylist. Tell me about the occasion, your budget, or the look you want to create.',
 }
 
 export const SUGGESTIONS = [

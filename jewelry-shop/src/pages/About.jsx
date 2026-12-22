@@ -37,22 +37,22 @@ export default function About() {
       <PageHeader
         eyebrow="Our story"
         title="A small bench, a long view"
-        sub="Aurelia began in a two-person studio above a flower shop. We still make everything the same way — slowly, in small batches, for people who intend to keep it."
+        sub="Sparkling Ember began in a two-person studio above a flower shop. We still make everything the same way — slowly, in small batches, for people who intend to keep it."
       />
 
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <Reveal className="relative">
             <img
-              src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=80"
-              alt="Delicate layered gold necklaces worn with a white shirt"
+              src="/images/rings/verve-gold-sculptural.jpg"
+              alt="Gold sculptural rings in a display tray"
               className="aspect-[4/5] w-full rounded-[2rem] object-cover"
               loading="lazy"
             />
-            <div className="absolute -bottom-6 -right-2 max-w-[15rem] rounded-2xl border border-blush-deep bg-cream p-5 shadow-lg shadow-ink/5 sm:right-6">
+            <div className="absolute -bottom-6 -right-2 max-w-[15rem] rounded-2xl border border-blush-deep bg-cream p-5 shadow-lg shadow-noir/5 sm:right-6">
               <p className="font-display text-3xl text-gold">2014</p>
               <p className="mt-1 text-xs leading-relaxed text-ink-soft">
-                The year the first Aurelia ring left the bench — for our founder’s sister.
+                The year the first Sparkling Ember ring left the bench — for our founder’s sister.
               </p>
             </div>
           </Reveal>
@@ -80,7 +80,7 @@ export default function About() {
                 Explore the collection
               </Button>
               <Button to="/ai-stylist" variant="outline">
-                Ask Aurelia <ArrowRight size={13} aria-hidden="true" />
+                Ask Ember <ArrowRight size={13} aria-hidden="true" />
               </Button>
             </div>
           </Reveal>
@@ -100,7 +100,7 @@ export default function About() {
           <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {TIMELINE.map(([step, title, text], i) => (
               <Reveal key={step} delay={i * 0.08}>
-                <li className="h-full rounded-2xl border border-blush-deep/70 bg-white p-6">
+                <li className="h-full rounded-2xl border border-blush-deep/70 bg-blush p-6">
                   <p className="text-[11px] uppercase tracking-[0.3em] text-gold">{step}</p>
                   <h3 className="mt-3 font-display text-2xl text-ink">{title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-ink-soft">{text}</p>
@@ -126,11 +126,11 @@ export default function About() {
           ))}
         </div>
 
-        <Reveal className="mt-16 rounded-[2rem] border border-blush-deep/70 bg-ink px-8 py-14 text-center text-cream">
+        <Reveal className="mt-16 rounded-[2rem] border border-gold/30 bg-blush px-8 py-14 text-center text-ink">
           <h2 className="mx-auto max-w-xl font-display text-3xl leading-tight md:text-4xl">
             Come see the collection in person
           </h2>
-          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-cream/70">
+          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-ink-soft">
             Studio appointments are complimentary and unhurried — bring the outfit, we’ll bring the
             tray.
           </p>
@@ -140,7 +140,7 @@ export default function About() {
             </Button>
             <Link
               to="/shop"
-              className="inline-flex items-center gap-2 rounded-full border border-white/40 px-7 py-3.5 text-[12px] uppercase tracking-[0.2em] text-white transition hover:bg-white hover:text-ink"
+              className="inline-flex items-center gap-2 rounded-full border border-gold/50 px-7 py-3.5 text-[12px] uppercase tracking-[0.2em] text-gold transition hover:bg-gold hover:text-noir"
             >
               Browse online <ArrowRight size={13} aria-hidden="true" />
             </Link>

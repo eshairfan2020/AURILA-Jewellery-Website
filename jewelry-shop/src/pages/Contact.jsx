@@ -14,7 +14,7 @@ const DETAILS = [
     href: null,
   },
   { Icon: Phone, title: 'Phone', lines: ['+1 (212) 555-0147'], href: 'tel:+12125550147' },
-  { Icon: Mail, title: 'Email', lines: ['care@aureliajewels.com'], href: 'mailto:care@aureliajewels.com' },
+  { Icon: Mail, title: 'Email', lines: ['care@sparklingemberjewelry.com'], href: 'mailto:care@sparklingemberjewelry.com' },
   { Icon: Clock, title: 'Hours', lines: ['Mon – Sat, 10am – 7pm EST'], href: null },
 ]
 
@@ -61,7 +61,7 @@ export default function Contact() {
           <div className="flex flex-col gap-6">
             {DETAILS.map(({ Icon, title, lines, href }, i) => (
               <Reveal key={title} delay={i * 0.06}>
-                <div className="flex items-start gap-4 rounded-2xl border border-blush-deep/70 bg-white p-5">
+                <div className="flex items-start gap-4 rounded-2xl border border-blush-deep/70 bg-blush p-5">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blush text-gold">
                     <Icon size={17} aria-hidden="true" />
                   </span>
@@ -83,7 +83,7 @@ export default function Contact() {
               <div className="rounded-2xl border border-blush-deep/70 bg-blush/40 p-6">
                 <h2 className="font-display text-2xl text-ink">Prefer to chat?</h2>
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                  Aurelia, our AI stylist, is awake 24/7 and can help with occasion, budget and
+                  Ember, our AI stylist, is awake 24/7 and can help with occasion, budget and
                   sizing questions before you write to us.
                 </p>
                 <Button variant="outline" size="sm" to="/ai-stylist" className="mt-4">
@@ -97,7 +97,7 @@ export default function Contact() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-[2rem] border border-blush-deep/70 bg-white p-7 sm:p-9"
+              className="rounded-[2rem] border border-blush-deep/70 bg-blush p-7 sm:p-9"
             >
               <h2 className="font-display text-3xl text-ink">Send a message</h2>
               <p className="mt-2 text-sm text-ink-soft">We reply within one business day.</p>

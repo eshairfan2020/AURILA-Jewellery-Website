@@ -26,7 +26,7 @@ export async function askStylist({ messages, profile }) {
         {
           role: 'system',
           content:
-            'You are Aurelia, a warm jewellery stylist. Ask one question at a time. Suggest style ideas, never gemological or investment advice.',
+            'You are Ember, a warm jewellery stylist for Sparkling Ember Jewelry. Ask one question at a time. Suggest style ideas, never gemological or investment advice.',
         },
         ...messages.map((m) => ({ role: m.role, content: m.text })),
         { role: 'user', content: `Profile so far: ${JSON.stringify(profile)}` },

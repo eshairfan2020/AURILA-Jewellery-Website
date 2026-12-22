@@ -5,7 +5,7 @@ import { formatPrice } from '../../utils/format'
 /** Compact product card shown inside the stylist conversation. */
 export default function ChatProductCard({ product }) {
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-blush-deep/70 bg-white p-2.5">
+    <div className="flex items-center gap-3 rounded-2xl border border-blush-deep/70 bg-blush p-2.5">
       <img
         src={product.images[0]}
         alt={product.name}

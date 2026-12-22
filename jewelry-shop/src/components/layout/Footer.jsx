@@ -5,12 +5,13 @@ const SHOP_LINKS = [
   { label: 'All Collections', to: '/shop' },
   { label: 'New Arrivals', to: '/shop?sort=newest&tag=new' },
   { label: 'Rings', to: '/shop?category=rings' },
-  { label: 'Necklaces', to: '/shop?category=necklaces' },
+  { label: 'Bracelets', to: '/shop?category=bracelets' },
+  { label: 'Wedding Collection', to: '/shop?occasion=wedding' },
   { label: 'AI Jewellery Stylist', to: '/ai-stylist' },
 ]
 
 const CARE_LINKS = [
-  { label: 'About Aurelia', to: '/about' },
+  { label: 'About Us', to: '/about' },
   { label: 'Contact & Appointments', to: '/contact' },
   { label: 'Shipping & Returns', to: '/contact' },
   { label: 'Jewellery Care', to: '/about' },
@@ -28,9 +29,12 @@ export default function Footer() {
     <footer className="border-t border-blush-deep/70 bg-blush/40">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-5">
-          <div className="flex flex-col leading-none">
-            <span className="font-display text-[1.6rem] tracking-[0.32em] text-ink">AURELIA</span>
-            <span className="mt-1 text-[9px] uppercase tracking-[0.55em] text-gold">Jewels</span>
+          <div className="flex flex-col items-start gap-3 leading-none">
+            <img src="/logo.png" alt="Sparkling Ember Jewelry logo" className="size-24 object-contain" />
+            <span className="flex flex-col leading-none">
+              <span className="font-display text-[1.4rem] tracking-[0.26em] text-ink">SPARKLING</span>
+              <span className="mt-1 font-display text-[1.4rem] tracking-[0.42em] text-gold">EMBER</span>
+            </span>
           </div>
           <p className="max-w-xs text-sm leading-relaxed text-ink-soft">
             Fine jewellery made in small batches, finished by hand, and chosen with the same care
@@ -43,7 +47,7 @@ export default function Footer() {
                 href={href}
                 target="_blank"
                 rel="noreferrer noopener"
-                aria-label={`Aurelia Jewels on ${label}`}
+                aria-label={`Sparkling Ember Jewelry on ${label}`}
                 className="flex size-10 items-center justify-center rounded-full border border-mauve/60 text-[11px] font-medium tracking-[0.12em] text-ink-soft transition hover:border-gold hover:text-gold"
               >
                 <span aria-hidden="true">{short}</span>
@@ -92,9 +96,9 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              <a href="mailto:care@aureliajewels.com" className="flex items-center gap-3 py-1.5 transition hover:text-ink">
+              <a href="mailto:care@sparklingemberjewelry.com" className="flex items-center gap-3 py-1.5 transition hover:text-ink">
                 <Mail size={15} className="shrink-0 text-gold" aria-hidden="true" />
-                care@aureliajewels.com
+                care@sparklingemberjewelry.com
               </a>
             </li>
             <li className="text-xs leading-relaxed text-mauve">
@@ -108,7 +112,7 @@ export default function Footer() {
 
       <div className="border-t border-mauve/40">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-mauve sm:flex-row sm:px-8">
-          <p>© {new Date().getFullYear()} Aurelia Jewels. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Sparkling Ember Jewelry. All rights reserved.</p>
           <div className="flex gap-6">
             <Link to="/contact" className="py-2 transition hover:text-ink">Privacy Policy</Link>
             <Link to="/contact" className="py-2 transition hover:text-ink">Terms of Service</Link>

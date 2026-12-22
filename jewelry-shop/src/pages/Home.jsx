@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight, Quote } from 'lucide-react'
-import { CATEGORIES, OCCASIONS, products } from '../data/products'
+import { OCCASIONS, products } from '../data/products'
 import { useToast } from '../context/ToastContext'
 import ProductGrid from '../components/product/ProductGrid'
 import Button from '../components/ui/Button'
@@ -128,38 +128,6 @@ function Hero() {
   )
 }
 
-function CategorySection() {
-  return (
-    <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
-      <Reveal>
-        <SectionHeading eyebrow="Shop by category" title="Four families, endless ways to wear them" />
-      </Reveal>
-
-      <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-        {CATEGORIES.map((category, i) => (
-          <Reveal key={category.value} delay={i * 0.08}>
-            <Link
-              to={`/shop?category=${category.value}`}
-              className="group relative block aspect-[3/4] overflow-hidden rounded-2xl border border-blush-deep/50"
-            >
-              <img
-                src={category.image}
-                alt={category.label}
-                loading="lazy"
-                className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" />
-              <span className="absolute inset-x-0 bottom-5 text-center font-display text-2xl text-white">
-                {category.label}
-              </span>
-            </Link>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  )
-}
-
 function NewArrivals() {
   const [loading, setLoading] = useState(true)
   const arrivals = products.filter((product) => product.newArrival).slice(0, 4)
@@ -216,7 +184,7 @@ function OccasionSection() {
                 loading="lazy"
                 className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/15 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-noir/85 via-noir/20 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-4">
                 <span className="font-display text-xl text-white">{occasion.label}</span>
                 <p className="mt-1 max-h-20 overflow-hidden text-xs leading-relaxed text-white/85 opacity-100 transition-all duration-500 lg:max-h-0 lg:opacity-0 lg:group-hover:max-h-20 lg:group-hover:opacity-100">
@@ -238,12 +206,12 @@ function CraftSection() {
   const imageY = useTransform(scrollYProgress, [0, 1], ['-10%', '10%'])
 
   return (
-    <section ref={ref} className="overflow-hidden bg-ink py-24 text-cream">
+    <section ref={ref} className="overflow-hidden border-y border-[#e6dccb] bg-white py-24 text-[#211d18]">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
         <div className="relative h-[420px] overflow-hidden rounded-[2rem] lg:h-[540px]">
           <motion.img
-            src="https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=1200&q=80"
-            alt="A moonstone pendant resting against a white shirt"
+            src="/images/rings/lumen-pave-drop.jpg"
+            alt="Gold rings set with pavé crystals in a tray"
             style={reduceMotion ? undefined : { y: imageY }}
             className="absolute inset-0 size-[120%] object-cover"
             loading="lazy"
@@ -251,15 +219,15 @@ function CraftSection() {
         </div>
 
         <Reveal>
-          <p className="eyebrow">
+          <p className="eyebrow text-[#8a6a39]">
             <span aria-hidden="true">◆</span>
             Our craft
           </p>
           <h2 className="mt-5 max-w-lg font-display text-4xl leading-[1.12] md:text-5xl">
             Made slowly, so it can be worn for decades
           </h2>
-          <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-cream/75">
-            Every Aurelia piece begins as a wax model on a bench in our New York studio. Stones are
+          <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-[#5f574a]">
+            Every Sparkling Ember piece begins as a wax model on a bench in our New York studio. Stones are
             set by hand, metals are recycled, and nothing leaves the bench until it passes an
             inspection under loupe and daylight — the two lights it will really live under.
           </p>
@@ -270,15 +238,15 @@ function CraftSection() {
               ['Hand-set stones', 'Checked under 10× loupe'],
               ['Made to last', 'Lifetime repairs & cleaning'],
             ].map(([title, detail]) => (
-              <div key={title} className="border-t border-cream/20 pt-4">
-                <dt className="font-display text-lg text-cream">{title}</dt>
-                <dd className="mt-1 text-xs leading-relaxed text-cream/60">{detail}</dd>
+              <div key={title} className="border-t border-[#e3d8c6] pt-4">
+                <dt className="font-display text-lg text-[#211d18]">{title}</dt>
+                <dd className="mt-1 text-xs leading-relaxed text-[#5f574a]">{detail}</dd>
               </div>
             ))}
           </dl>
 
           <div className="mt-10">
-            <Button to="/about" variant="light">
+            <Button to="/about" variant="goldOutline">
               Our Story <ArrowRight size={13} aria-hidden="true" />
             </Button>
           </div>
@@ -298,7 +266,7 @@ function Testimonials() {
       <div className="mt-12 grid gap-6 md:grid-cols-3">
         {TESTIMONIALS.map((testimonial, i) => (
           <Reveal key={testimonial.name} delay={i * 0.08}>
-            <figure className="flex h-full flex-col gap-5 rounded-2xl border border-blush-deep/70 bg-white p-7">
+            <figure className="flex h-full flex-col gap-5 rounded-2xl border border-blush-deep/70 bg-blush p-7">
               <Quote size={22} className="text-gold" aria-hidden="true" />
               <blockquote className="flex-1 font-display text-xl leading-snug text-ink">
                 “{testimonial.quote}”
@@ -330,7 +298,7 @@ function Newsletter() {
       showToast('Please enter a valid email address', 'info')
       return
     }
-    showToast('Welcome to the Aurelia letter', 'success')
+    showToast('Welcome to the Ember letter', 'success')
     setEmail('')
   }
 
@@ -338,7 +306,7 @@ function Newsletter() {
     <section className="bg-blush/40 py-20">
       <Reveal className="mx-auto max-w-2xl px-5 text-center sm:px-8">
         <SectionHeading
-          eyebrow="The Aurelia letter"
+          eyebrow="The Ember letter"
           title="First look at new pieces"
           sub="One thoughtful email a month: new arrivals, care notes and private studio events. No noise."
         />
@@ -368,7 +336,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <CategorySection />
       <NewArrivals />
       <OccasionSection />
       <CraftSection />

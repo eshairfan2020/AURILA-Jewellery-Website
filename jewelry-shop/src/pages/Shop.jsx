@@ -143,7 +143,7 @@ export default function Shop() {
           <button
             type="button"
             onClick={resetFilters}
-            className="text-xs text-gold underline underline-offset-4 transition hover:text-gold-deep"
+            className="text-xs text-gold underline underline-offset-4 transition hover:text-gold"
           >
             Clear all
           </button>
@@ -198,7 +198,7 @@ export default function Shop() {
       <PageHeader
         eyebrow="The collection"
         title="Collections"
-        sub="Rings, earrings, necklaces and bracelets — filter by category, metal, gemstone or occasion."
+        sub="Rings, bracelets and wedding bridal sets — filter by category, metal, gemstone or occasion."
       />
 
       <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
@@ -207,7 +207,7 @@ export default function Shop() {
             <button
               type="button"
               onClick={() => setFiltersOpen(true)}
-              className="flex items-center gap-2 rounded-full border border-blush-deep bg-white px-4 py-2 text-xs uppercase tracking-[0.16em] text-ink transition hover:border-gold lg:hidden"
+              className="flex items-center gap-2 rounded-full border border-blush-deep bg-blush px-4 py-2 text-xs uppercase tracking-[0.16em] text-ink transition hover:border-gold lg:hidden"
             >
               <SlidersHorizontal size={14} aria-hidden="true" />
               Filters{activeFilterCount > 0 && ` (${activeFilterCount})`}
@@ -222,7 +222,7 @@ export default function Shop() {
             <select
               value={sort}
               onChange={(event) => setSort(event.target.value)}
-              className="rounded-full border border-blush-deep bg-white px-4 py-2 text-xs text-ink focus:border-gold focus:outline-none"
+              className="rounded-full border border-blush-deep bg-blush px-4 py-2 text-xs text-ink focus:border-gold focus:outline-none"
             >
               {SORT_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -244,7 +244,7 @@ export default function Shop() {
             ) : (
               <EmptyState
                 title="No pieces match those filters"
-                message="Try widening the price range or clearing a filter — the collection is only fourteen pieces deep by design."
+                message="Try widening the price range or clearing a filter — the collection is small by design."
                 action={
                   <Button variant="gold" size="sm" onClick={resetFilters}>
                     Clear all filters
@@ -269,7 +269,7 @@ export default function Shop() {
               type="button"
               aria-label="Close filters"
               onClick={() => setFiltersOpen(false)}
-              className="absolute inset-0 bg-ink/45 backdrop-blur-sm"
+              className="absolute inset-0 bg-noir/70 backdrop-blur-sm"
             />
             <motion.div
               initial={{ x: '-100%' }}

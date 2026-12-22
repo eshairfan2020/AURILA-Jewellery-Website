@@ -1,14 +1,14 @@
 import { motion } from 'framer-motion'
 
-/** Three-dot "Aurelia is typing" indicator. */
+/** Three-dot "Ember is typing" indicator. */
 export default function TypingIndicator() {
   return (
     <motion.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
-      className="flex items-center gap-1.5 self-start rounded-2xl rounded-bl-sm border border-blush-deep/70 bg-white px-4 py-3"
-      aria-label="Aurelia is typing"
+      className="flex items-center gap-1.5 self-start rounded-2xl rounded-bl-sm border border-blush-deep/70 bg-blush px-4 py-3"
+      aria-label="Ember is typing"
     >
       {[0, 1, 2].map((i) => (
         <motion.span

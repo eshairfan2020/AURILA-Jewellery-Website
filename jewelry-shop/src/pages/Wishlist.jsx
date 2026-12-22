@@ -80,15 +80,22 @@ export default function Wishlist() {
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <Button
-                      variant="gold"
-                      size="sm"
-                      disabled={!product.inStock}
-                      onClick={() => addItem(product)}
-                    >
-                      <ShoppingBag size={13} aria-hidden="true" />
-                      {product.inStock ? 'Move to bag' : 'Sold out'}
-                    </Button>
+                    {product.designs?.length ? (
+                      <Button variant="gold" size="sm" to={`/product/${product.id}`}>
+                        <ShoppingBag size={13} aria-hidden="true" />
+                        Choose design
+                      </Button>
+                    ) : (
+                      <Button
+                        variant="gold"
+                        size="sm"
+                        disabled={!product.inStock}
+                        onClick={() => addItem(product)}
+                      >
+                        <ShoppingBag size={13} aria-hidden="true" />
+                        {product.inStock ? 'Move to bag' : 'Sold out'}
+                      </Button>
+                    )}
                     <button
                       type="button"
                       onClick={() => remove(product.id)}

@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronDown, Heart, Minus, Plus, Sparkles, Truck } from 'lucide-react'
+import { ChevronDown, Heart, Minus, Plus, RotateCcw, Sparkles, Truck, X, ZoomIn, ZoomOut } from 'lucide-react'
 import { getProduct, relatedProducts } from '../data/products'
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
+import { useLockBodyScroll } from '../hooks/useLockBodyScroll'
 import { formatPrice } from '../utils/format'
 import Button from '../components/ui/Button'
 import Rating from '../components/ui/Rating'
@@ -68,6 +69,140 @@ function Accordion({ title, content }) {
   )
 }
 
+const MIN_ZOOM = 1
+const MAX_ZOOM = 4
+const ZOOM_STEP = 0.25
+
+/** Full-screen image viewer with zoom buttons, wheel zoom and drag to pan. */
+function ImageLightbox({ image, name, onClose }) {
+  const [zoom, setZoom] = useState(1)
+  const [offset, setOffset] = useState({ x: 0, y: 0 })
+  const drag = useRef(null)
+  const stageRef = useRef(null)
+  useLockBodyScroll(true)
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [onClose])
+
+  const applyZoom = (next) => {
+    const clamped = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Number(next.toFixed(2))))
+    setZoom(clamped)
+    if (clamped === MIN_ZOOM) setOffset({ x: 0, y: 0 })
+  }
+
+  useEffect(() => {
+    const stage = stageRef.current
+    if (!stage) return
+    const onWheel = (event) => {
+      event.preventDefault()
+      setZoom((current) => {
+        const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, current + (event.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP)))
+        if (next === MIN_ZOOM) setOffset({ x: 0, y: 0 })
+        return next
+      })
+    }
+    stage.addEventListener('wheel', onWheel, { passive: false })
+    return () => stage.removeEventListener('wheel', onWheel)
+  }, [])
+
+  const handlePointerDown = (event) => {
+    if (zoom <= MIN_ZOOM) return
+    event.currentTarget.setPointerCapture(event.pointerId)
+    drag.current = { startX: event.clientX, startY: event.clientY, originX: offset.x, originY: offset.y }
+  }
+
+  const handlePointerMove = (event) => {
+    if (!drag.current) return
+    setOffset({
+      x: drag.current.originX + event.clientX - drag.current.startX,
+      y: drag.current.originY + event.clientY - drag.current.startY,
+    })
+  }
+
+  const handlePointerUp = () => {
+    drag.current = null
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.2 }}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Full image: ${name}`}
+      className="fixed inset-0 z-[80] flex flex-col bg-noir/95 backdrop-blur-sm"
+    >
+      <div className="flex items-center justify-between px-5 py-4 sm:px-8">
+        <p className="text-xs uppercase tracking-[0.22em] text-ink-soft">Zoom {Math.round(zoom * 100)}%</p>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close image viewer"
+          className="flex size-11 items-center justify-center rounded-full border border-blush-deep bg-blush text-ink transition hover:border-gold hover:text-gold"
+        >
+          <X size={18} />
+        </button>
+      </div>
+
+      <div
+        ref={stageRef}
+        className="flex flex-1 touch-none items-center justify-center overflow-hidden px-4 pb-4"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+      >
+        <img
+          src={image}
+          alt={name}
+          draggable={false}
+          className="max-h-full max-w-full rounded-xl object-contain transition-transform duration-150 ease-out select-none"
+          style={{
+            transform: `translate(${offset.x}px, ${offset.y}px) scale(${zoom})`,
+            cursor: zoom > MIN_ZOOM ? 'grab' : 'default',
+          }}
+        />
+      </div>
+
+      <div className="flex items-center justify-center gap-3 px-5 pb-6">
+        <button
+          type="button"
+          onClick={() => applyZoom(zoom - ZOOM_STEP)}
+          disabled={zoom <= MIN_ZOOM}
+          aria-label="Zoom out"
+          className="flex size-11 items-center justify-center rounded-full border border-blush-deep bg-blush text-ink transition hover:border-gold hover:text-gold disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <ZoomOut size={18} />
+        </button>
+        <button
+          type="button"
+          onClick={() => applyZoom(1)}
+          aria-label="Reset zoom"
+          className="flex h-11 items-center gap-2 rounded-full border border-blush-deep bg-blush px-5 text-xs uppercase tracking-[0.16em] text-ink transition hover:border-gold hover:text-gold"
+        >
+          <RotateCcw size={14} aria-hidden="true" />
+          {Math.round(zoom * 100)}%
+        </button>
+        <button
+          type="button"
+          onClick={() => applyZoom(zoom + ZOOM_STEP)}
+          disabled={zoom >= MAX_ZOOM}
+          aria-label="Zoom in"
+          className="flex size-11 items-center justify-center rounded-full border border-blush-deep bg-blush text-ink transition hover:border-gold hover:text-gold disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <ZoomIn size={18} />
+        </button>
+      </div>
+    </motion.div>
+  )
+}
+
 /** Rendered per product (keyed by id) so selection state resets between products. */
 function ProductView({ product }) {
   const navigate = useNavigate()
@@ -75,10 +210,14 @@ function ProductView({ product }) {
   const { has, toggle } = useWishlist()
 
   const [activeImage, setActiveImage] = useState(0)
-  const [zoom, setZoom] = useState({ active: false, x: 50, y: 50 })
+  const [lightboxOpen, setLightboxOpen] = useState(false)
   const [quantity, setQuantity] = useState(1)
   const [size, setSize] = useState(product.sizes?.[0] ?? null)
   const [metalTone, setMetalTone] = useState(product.metalTones?.[0] ?? null)
+  const [design, setDesign] = useState(null)
+
+  const designs = product.designs?.length ? product.designs : null
+  const canAdd = product.inStock && (!designs || Boolean(design))
 
   const related = relatedProducts(product, 4)
   const saved = has(product.id)
@@ -131,31 +270,29 @@ function ProductView({ product }) {
               ))}
             </div>
 
-            <div
-              className="relative flex-1 overflow-hidden rounded-3xl border border-blush-deep/60 bg-blush/30"
-              onMouseMove={(event) => {
-                const rect = event.currentTarget.getBoundingClientRect()
-                setZoom({
-                  active: true,
-                  x: ((event.clientX - rect.left) / rect.width) * 100,
-                  y: ((event.clientY - rect.top) / rect.height) * 100,
-                })
-              }}
-              onMouseLeave={() => setZoom((z) => ({ ...z, active: false }))}
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(true)}
+              aria-label={`Open full image of ${product.name}`}
+              className="group relative flex-1 cursor-zoom-in overflow-hidden rounded-3xl border border-blush-deep/60 bg-blush/30 text-left"
             >
               <img
                 src={product.images[activeImage]}
                 alt={product.name}
-                className="aspect-[4/5] size-full object-cover transition-transform duration-300 ease-out"
-                style={{
-                  transformOrigin: `${zoom.x}% ${zoom.y}%`,
-                  transform: zoom.active ? 'scale(1.9)' : 'scale(1)',
-                }}
+                className="aspect-[4/5] size-full object-cover"
               />
-              <p className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-white/85 px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-ink-soft backdrop-blur">
-                Hover to zoom
-              </p>
-            </div>
+              <span className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-1.5 rounded-full bg-blush/85 px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-ink-soft backdrop-blur transition group-hover:text-gold">
+                <ZoomIn size={12} aria-hidden="true" /> Click to view full image
+              </span>
+            </button>
+
+            {lightboxOpen && (
+              <ImageLightbox
+                image={product.images[activeImage]}
+                name={product.name}
+                onClose={() => setLightboxOpen(false)}
+              />
+            )}
           </motion.div>
 
           {/* Info */}
@@ -171,7 +308,7 @@ function ProductView({ product }) {
               <div className="mt-4 flex flex-wrap items-center gap-4">
                 <Rating rating={product.rating} reviewCount={product.reviewCount} size={15} />
                 {!product.inStock && (
-                  <span className="rounded-full bg-ink/85 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-white">
+                  <span className="rounded-full bg-noir/80 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-ink">
                     Sold out
                   </span>
                 )}
@@ -220,6 +357,34 @@ function ProductView({ product }) {
             </motion.dl>
 
             <motion.div variants={stagger} initial="hidden" animate="show" custom={3} className="flex flex-col gap-5">
+              {designs && (
+                <fieldset>
+                  <legend className="text-[10px] uppercase tracking-[0.2em] text-mauve">
+                    Choose your design
+                  </legend>
+                  <p className="mt-2 text-xs leading-relaxed text-ink-soft">
+                    Select one design. Your order includes a single ring in the design you choose.
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {designs.map((option) => (
+                      <button
+                        key={option}
+                        type="button"
+                        onClick={() => setDesign(option)}
+                        aria-pressed={design === option}
+                        className={`rounded-full border px-4 py-2 text-sm transition ${
+                          design === option
+                            ? 'border-gold bg-gold text-noir'
+                            : 'border-blush-deep bg-blush text-ink hover:border-gold'
+                        }`}
+                      >
+                        {option}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
+
               {product.sizes && (
                 <fieldset>
                   <legend className="text-[10px] uppercase tracking-[0.2em] text-mauve">
@@ -234,8 +399,8 @@ function ProductView({ product }) {
                         aria-pressed={size === option}
                         className={`min-w-11 rounded-full border px-4 py-2 text-sm transition ${
                           size === option
-                            ? 'border-gold bg-gold text-white'
-                            : 'border-blush-deep bg-white text-ink hover:border-gold'
+                            ? 'border-gold bg-gold text-noir'
+                            : 'border-blush-deep bg-blush text-ink hover:border-gold'
                         }`}
                       >
                         {option}
@@ -257,8 +422,8 @@ function ProductView({ product }) {
                         aria-pressed={metalTone === option}
                         className={`rounded-full border px-4 py-2 text-sm transition ${
                           metalTone === option
-                            ? 'border-gold bg-gold text-white'
-                            : 'border-blush-deep bg-white text-ink hover:border-gold'
+                            ? 'border-gold bg-gold text-noir'
+                            : 'border-blush-deep bg-blush text-ink hover:border-gold'
                         }`}
                       >
                         {option}
@@ -269,7 +434,7 @@ function ProductView({ product }) {
               )}
 
               <div className="flex flex-wrap items-center gap-4">
-                <div className="flex items-center gap-4 rounded-full border border-blush-deep bg-white px-5 py-3">
+                <div className="flex items-center gap-4 rounded-full border border-blush-deep bg-blush px-5 py-3">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -292,18 +457,18 @@ function ProductView({ product }) {
                 </div>
                 <Button
                   variant="gold"
-                  disabled={!product.inStock}
-                  onClick={() => addItem(product, { quantity, size, metalTone })}
+                  disabled={!canAdd}
+                  onClick={() => addItem(product, { quantity, size, metalTone, design })}
                   className="flex-1"
                 >
-                  {product.inStock ? 'Add to Bag' : 'Sold Out'}
+                  {!product.inStock ? 'Sold Out' : designs && !design ? 'Select a Design' : 'Add to Bag'}
                 </Button>
                 <button
                   type="button"
                   onClick={() => toggle(product)}
                   aria-label={saved ? 'Remove from wishlist' : 'Add to wishlist'}
                   aria-pressed={saved}
-                  className="flex size-12 items-center justify-center rounded-full border border-blush-deep bg-white text-ink transition hover:border-gold hover:text-gold"
+                  className="flex size-12 items-center justify-center rounded-full border border-blush-deep bg-blush text-ink transition hover:border-gold hover:text-gold"
                 >
                   <Heart size={17} className={saved ? 'fill-gold text-gold' : ''} />
                 </button>

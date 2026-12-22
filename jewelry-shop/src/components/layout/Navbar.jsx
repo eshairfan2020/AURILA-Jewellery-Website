@@ -28,7 +28,7 @@ function CountBadge({ count }) {
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.4, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 520, damping: 20 }}
-          className="absolute -right-1.5 -top-1.5 flex size-[18px] items-center justify-center rounded-full bg-gold text-[9px] font-medium text-white"
+          className="absolute -right-1.5 -top-1.5 flex size-[18px] items-center justify-center rounded-full bg-gold text-[9px] font-medium text-noir"
         >
           {count}
         </motion.span>
@@ -66,7 +66,7 @@ function SearchBody({ onClose }) {
             type="button"
             aria-label="Close search"
             onClick={onClose}
-            className="absolute inset-0 bg-ink/40 backdrop-blur-sm"
+            className="absolute inset-0 bg-noir/70 backdrop-blur-sm"
           />
           <motion.div
             initial={{ y: -24 }}
@@ -189,11 +189,21 @@ export default function Navbar() {
         )}
       >
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 max-[359px]:gap-2 max-[359px]:px-3 sm:gap-6 sm:px-8">
-          <Link to="/" onClick={closeMenu} className="group flex flex-col leading-none" aria-label="Aurelia Jewels home">
-            <span className="font-display text-[1.35rem] tracking-[0.32em] text-ink transition-colors group-hover:text-gold max-[359px]:text-[1.2rem] sm:text-[1.6rem]">
-              AURELIA
+          <Link to="/" onClick={closeMenu} className="group flex items-center gap-3" aria-label="Sparkling Ember Jewelry home">
+            <img
+              src="/logo.png"
+              alt=""
+              aria-hidden="true"
+              className="size-14 shrink-0 object-contain transition-transform duration-500 group-hover:scale-105 max-[359px]:size-12 sm:size-[4.5rem]"
+            />
+            <span className="flex flex-col leading-none">
+              <span className="font-display text-[1.15rem] tracking-[0.26em] text-ink transition-colors group-hover:text-gold max-[359px]:text-[0.95rem] sm:text-[1.4rem]">
+                SPARKLING
+              </span>
+              <span className="mt-1 font-display text-[1.15rem] tracking-[0.4em] text-gold max-[359px]:text-[0.95rem] sm:text-[1.4rem]">
+                EMBER
+              </span>
             </span>
-            <span className="mt-1 text-[9px] uppercase tracking-[0.55em] text-gold">Jewels</span>
           </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
