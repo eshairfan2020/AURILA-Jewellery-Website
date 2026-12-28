@@ -4,6 +4,8 @@ import { CartProvider } from './context/CartContext'
 import { WishlistProvider } from './context/WishlistContext'
 import { ToastProvider } from './context/ToastContext'
 import { QuickViewProvider } from './context/QuickViewContext'
+import { AuthProvider } from './context/AuthContext'
+import AdminApp from './admin/AdminApp'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import ScrollToTop from './components/layout/ScrollToTop'
@@ -24,6 +26,20 @@ import Button from './components/ui/Button'
 
 export default function App() {
   const location = useLocation()
+
+  if (location.pathname.startsWith('/admin')) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <ToastProvider>
+          <AuthProvider>
+            <Routes>
+              <Route path="/admin/*" element={<AdminApp />} />
+            </Routes>
+          </AuthProvider>
+        </ToastProvider>
+      </MotionConfig>
+    )
+  }
 
   return (
     <MotionConfig reducedMotion="user">
