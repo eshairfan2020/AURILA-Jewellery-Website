@@ -26,7 +26,7 @@ function QuickViewPanel({ product, onClose }) {
         <span aria-hidden="true">◆</span>
         {product.category}
       </p>
-      <h2 className="font-display text-3xl leading-tight text-ink">{product.name}</h2>
+      <h2 className="font-display text-3xl font-bold leading-tight text-ink">{product.name}</h2>
       <Rating rating={product.rating} reviewCount={product.reviewCount} />
       <div className="flex items-baseline gap-3">
         <span className="text-xl text-ink">{formatPrice(product.price)}</span>
@@ -59,7 +59,7 @@ function QuickViewPanel({ product, onClose }) {
                 aria-pressed={design === option}
                 className={`rounded-full border px-3 py-1.5 text-xs transition ${
                   design === option
-                    ? 'border-gold bg-gold text-noir'
+                    ? 'border-noir bg-noir text-white'
                     : 'border-blush-deep bg-blush text-ink hover:border-gold'
                 }`}
               >

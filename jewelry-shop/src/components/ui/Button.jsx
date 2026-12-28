@@ -2,21 +2,21 @@ import { Link } from 'react-router-dom'
 import { cn } from '../../utils/cn'
 
 const VARIANTS = {
-  primary: 'bg-ink text-noir hover:bg-plum',
-  gold: 'bg-gold text-noir hover:bg-gold-deep',
-  outline: 'border border-gold/40 text-gold hover:border-gold hover:bg-gold hover:text-noir',
-  light: 'border border-white/50 text-white backdrop-blur hover:bg-white hover:text-ink',
-  goldOutline: 'border border-[#8a6a39] text-[#8a6a39] hover:border-[#8a6a39] hover:bg-[#8a6a39] hover:text-white',
-  ghost: 'px-0 py-2 -my-2 text-ink decoration-gold underline decoration-1 underline-offset-4 hover:text-gold',
+  primary: 'bg-noir text-white hover:bg-gold-deep',
+  gold: 'bg-noir text-white hover:bg-gold-deep',
+  outline: 'border border-noir/20 bg-transparent text-ink hover:border-noir hover:bg-noir hover:text-white',
+  light: 'border border-white/70 bg-white text-ink hover:bg-blush-deep',
+  goldOutline: 'border border-noir/25 text-ink hover:border-noir hover:bg-noir hover:text-white',
+  ghost: 'px-0 py-2 -my-2 text-ink underline decoration-gold underline-offset-4 hover:text-gold',
 }
 
 const SIZES = {
-  sm: 'px-5 py-2.5 text-[11px]',
-  md: 'px-7 py-3.5 text-[12px]',
+  sm: 'px-4 py-2.5 text-[11px]',
+  md: 'px-6 py-3 text-[11px]',
 }
 
 const BASE =
-  'inline-flex items-center justify-center gap-2 rounded-full font-medium uppercase tracking-[0.2em] transition-colors duration-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50'
+  'inline-flex items-center justify-center gap-2 rounded-lg font-semibold uppercase tracking-[0.16em] transition-colors duration-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50'
 
 /** Renders as a router Link when `to` is provided, otherwise a button. */
 export default function Button({

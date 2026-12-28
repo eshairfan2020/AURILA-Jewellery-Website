@@ -10,12 +10,12 @@ const DETAILS = [
   {
     Icon: MapPin,
     title: 'Studio',
-    lines: ['14 Rosewater Lane, Studio 3', 'New York, NY 10012'],
+    lines: ['Pakistan', 'Worldwide shipping available'],
     href: null,
   },
-  { Icon: Phone, title: 'Phone', lines: ['+1 (212) 555-0147'], href: 'tel:+12125550147' },
-  { Icon: Mail, title: 'Email', lines: ['care@sparklingemberjewelry.com'], href: 'mailto:care@sparklingemberjewelry.com' },
-  { Icon: Clock, title: 'Hours', lines: ['Mon – Sat, 10am – 7pm EST'], href: null },
+  { Icon: Phone, title: 'Phone & WhatsApp', lines: ['+92 348 2740851'], href: 'tel:+923482740851' },
+  { Icon: Mail, title: 'Email', lines: ['eeshairfan2020@gmail.com'], href: 'mailto:eeshairfan2020@gmail.com' },
+  { Icon: Clock, title: 'Hours', lines: ['Mon – Sat, 10am – 7pm PKT'], href: null },
 ]
 
 const INITIAL_FORM = { name: '', email: '', subject: 'General enquiry', message: '' }

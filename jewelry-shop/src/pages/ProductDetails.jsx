@@ -136,15 +136,15 @@ function ImageLightbox({ image, name, onClose }) {
       role="dialog"
       aria-modal="true"
       aria-label={`Full image: ${name}`}
-      className="fixed inset-0 z-[80] flex flex-col bg-noir/95 backdrop-blur-sm"
+      className="fixed inset-0 z-[80] flex flex-col bg-black/95 backdrop-blur-sm"
     >
       <div className="flex items-center justify-between px-5 py-4 sm:px-8">
-        <p className="text-xs uppercase tracking-[0.22em] text-ink-soft">Zoom {Math.round(zoom * 100)}%</p>
+        <p className="text-xs uppercase tracking-[0.22em] text-white/70">Zoom {Math.round(zoom * 100)}%</p>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close image viewer"
-          className="flex size-11 items-center justify-center rounded-full border border-blush-deep bg-blush text-ink transition hover:border-gold hover:text-gold"
+          className="flex size-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/20"
         >
           <X size={18} />
         </button>
@@ -176,7 +176,7 @@ function ImageLightbox({ image, name, onClose }) {
           onClick={() => applyZoom(zoom - ZOOM_STEP)}
           disabled={zoom <= MIN_ZOOM}
           aria-label="Zoom out"
-          className="flex size-11 items-center justify-center rounded-full border border-blush-deep bg-blush text-ink transition hover:border-gold hover:text-gold disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex size-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ZoomOut size={18} />
         </button>
@@ -194,7 +194,7 @@ function ImageLightbox({ image, name, onClose }) {
           onClick={() => applyZoom(zoom + ZOOM_STEP)}
           disabled={zoom >= MAX_ZOOM}
           aria-label="Zoom in"
-          className="flex size-11 items-center justify-center rounded-full border border-blush-deep bg-blush text-ink transition hover:border-gold hover:text-gold disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex size-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ZoomIn size={18} />
         </button>
@@ -234,7 +234,7 @@ function ProductView({ product }) {
 
   return (
     <PageTransition>
-      <div className="mx-auto max-w-7xl px-5 pb-20 pt-28 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 pb-20 pt-8 sm:px-8 sm:pt-10">
         <nav aria-label="Breadcrumb" className="mb-8 text-xs tracking-wide text-mauve">
           <Link to="/" className="inline-block py-1 transition hover:text-gold">Home</Link>
           {' / '}
@@ -308,7 +308,7 @@ function ProductView({ product }) {
               <div className="mt-4 flex flex-wrap items-center gap-4">
                 <Rating rating={product.rating} reviewCount={product.reviewCount} size={15} />
                 {!product.inStock && (
-                  <span className="rounded-full bg-noir/80 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-ink">
+                  <span className="rounded-full bg-noir px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-white">
                     Sold out
                   </span>
                 )}
@@ -374,7 +374,7 @@ function ProductView({ product }) {
                         aria-pressed={design === option}
                         className={`rounded-full border px-4 py-2 text-sm transition ${
                           design === option
-                            ? 'border-gold bg-gold text-noir'
+                            ? 'border-noir bg-noir text-white'
                             : 'border-blush-deep bg-blush text-ink hover:border-gold'
                         }`}
                       >
@@ -399,7 +399,7 @@ function ProductView({ product }) {
                         aria-pressed={size === option}
                         className={`min-w-11 rounded-full border px-4 py-2 text-sm transition ${
                           size === option
-                            ? 'border-gold bg-gold text-noir'
+                            ? 'border-noir bg-noir text-white'
                             : 'border-blush-deep bg-blush text-ink hover:border-gold'
                         }`}
                       >
@@ -422,7 +422,7 @@ function ProductView({ product }) {
                         aria-pressed={metalTone === option}
                         className={`rounded-full border px-4 py-2 text-sm transition ${
                           metalTone === option
-                            ? 'border-gold bg-gold text-noir'
+                            ? 'border-noir bg-noir text-white'
                             : 'border-blush-deep bg-blush text-ink hover:border-gold'
                         }`}
                       >
@@ -468,7 +468,7 @@ function ProductView({ product }) {
                   onClick={() => toggle(product)}
                   aria-label={saved ? 'Remove from wishlist' : 'Add to wishlist'}
                   aria-pressed={saved}
-                  className="flex size-12 items-center justify-center rounded-full border border-blush-deep bg-blush text-ink transition hover:border-gold hover:text-gold"
+                  className="flex size-12 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/20"
                 >
                   <Heart size={17} className={saved ? 'fill-gold text-gold' : ''} />
                 </button>

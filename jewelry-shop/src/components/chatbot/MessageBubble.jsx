@@ -17,7 +17,7 @@ export default function MessageBubble({ message, onOptionSelect }) {
         className={cn(
           'max-w-[85%] px-4 py-3 text-[13.5px] leading-relaxed',
           isUser
-            ? 'rounded-2xl rounded-br-sm bg-gold text-noir'
+            ? 'rounded-2xl rounded-br-sm bg-noir text-white'
             : 'rounded-2xl rounded-bl-sm border border-blush-deep/70 bg-blush text-ink',
         )}
       >
@@ -43,7 +43,7 @@ export default function MessageBubble({ message, onOptionSelect }) {
               key={option.value}
               type="button"
               onClick={() => onOptionSelect?.(option.label)}
-              className="rounded-full border border-gold/50 bg-blush px-3.5 py-1.5 text-xs text-gold transition hover:bg-gold hover:text-noir"
+              className="rounded-full border border-gold/50 bg-blush px-3.5 py-1.5 text-xs text-gold transition hover:bg-noir hover:text-white"
             >
               {option.label}
             </button>

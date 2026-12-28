@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { Banknote, Landmark, Lock, ShoppingBag } from 'lucide-react'
 import { useCart } from '../context/CartContext'
 import { useToast } from '../context/ToastContext'
@@ -53,7 +53,11 @@ export default function Checkout() {
   const { items, subtotal } = useCart()
   const { showToast } = useToast()
   const navigate = useNavigate()
-  const [form, setForm] = useState(INITIAL_FORM)
+  const location = useLocation()
+  const [form, setForm] = useState(() => ({
+    ...INITIAL_FORM,
+    notes: location.state?.note ?? '',
+  }))
   const [payment, setPayment] = useState('cod')
   const [errors, setErrors] = useState({})
 
@@ -67,7 +71,7 @@ export default function Checkout() {
 
   const fieldClass = (field) => `input-base ${errors[field] ? 'border-red-400' : ''}`
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
     if (items.length === 0) return
 
@@ -102,7 +106,12 @@ export default function Checkout() {
       status: 'Pending',
     }
 
-    saveOrder(order)
+    try {
+      await saveOrder(order)
+    } catch {
+      showToast('Could not save your order. Please try again.', 'info')
+      return
+    }
     showToast('Order placed — thank you!', 'success')
     navigate(`/order/${order.id}`, { replace: true, state: { order } })
   }
@@ -156,7 +165,7 @@ export default function Checkout() {
                     aria-describedby={errors.fullName ? 'checkout-fullName-error' : undefined}
                   />
                   {errors.fullName && (
-                    <p id="checkout-fullName-error" className="mt-1.5 text-xs text-red-400">
+                    <p id="checkout-fullName-error" className="mt-1.5 text-xs text-red-600">
                       {errors.fullName}
                     </p>
                   )}
@@ -178,7 +187,7 @@ export default function Checkout() {
                     aria-describedby={errors.email ? 'checkout-email-error' : undefined}
                   />
                   {errors.email && (
-                    <p id="checkout-email-error" className="mt-1.5 text-xs text-red-400">
+                    <p id="checkout-email-error" className="mt-1.5 text-xs text-red-600">
                       {errors.email}
                     </p>
                   )}
@@ -200,7 +209,7 @@ export default function Checkout() {
                     aria-describedby={errors.phone ? 'checkout-phone-error' : undefined}
                   />
                   {errors.phone && (
-                    <p id="checkout-phone-error" className="mt-1.5 text-xs text-red-400">
+                    <p id="checkout-phone-error" className="mt-1.5 text-xs text-red-600">
                       {errors.phone}
                     </p>
                   )}
@@ -227,7 +236,7 @@ export default function Checkout() {
                     aria-describedby={errors.address ? 'checkout-address-error' : undefined}
                   />
                   {errors.address && (
-                    <p id="checkout-address-error" className="mt-1.5 text-xs text-red-400">
+                    <p id="checkout-address-error" className="mt-1.5 text-xs text-red-600">
                       {errors.address}
                     </p>
                   )}
@@ -248,7 +257,7 @@ export default function Checkout() {
                     aria-describedby={errors.city ? 'checkout-city-error' : undefined}
                   />
                   {errors.city && (
-                    <p id="checkout-city-error" className="mt-1.5 text-xs text-red-400">
+                    <p id="checkout-city-error" className="mt-1.5 text-xs text-red-600">
                       {errors.city}
                     </p>
                   )}
@@ -283,7 +292,7 @@ export default function Checkout() {
                     aria-describedby={errors.postalCode ? 'checkout-postalCode-error' : undefined}
                   />
                   {errors.postalCode && (
-                    <p id="checkout-postalCode-error" className="mt-1.5 text-xs text-red-400">
+                    <p id="checkout-postalCode-error" className="mt-1.5 text-xs text-red-600">
                       {errors.postalCode}
                     </p>
                   )}
@@ -304,7 +313,7 @@ export default function Checkout() {
                     aria-describedby={errors.country ? 'checkout-country-error' : undefined}
                   />
                   {errors.country && (
-                    <p id="checkout-country-error" className="mt-1.5 text-xs text-red-400">
+                    <p id="checkout-country-error" className="mt-1.5 text-xs text-red-600">
                       {errors.country}
                     </p>
                   )}

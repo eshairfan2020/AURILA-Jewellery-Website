@@ -31,12 +31,12 @@ export default function ChatPanel({ open, onClose }) {
           className={
             isMobile
               ? 'fixed inset-0 z-[75] flex flex-col bg-cream'
-              : 'fixed bottom-24 right-6 z-[75] flex h-[580px] w-[390px] flex-col overflow-hidden rounded-3xl border border-blush-deep bg-cream shadow-2xl shadow-noir/20'
+              : 'fixed bottom-24 right-6 z-[75] flex h-[580px] w-[390px] flex-col overflow-hidden rounded-3xl border border-blush-deep bg-white shadow-2xl shadow-noir/20'
           }
         >
           <header className="flex items-center justify-between gap-3 border-b border-blush-deep/70 bg-blush/50 px-5 py-4">
             <div className="flex items-center gap-3">
-              <span className="flex size-9 items-center justify-center rounded-full bg-gold text-noir">
+              <span className="flex size-9 items-center justify-center rounded-full bg-noir text-white">
                 <Sparkles size={16} aria-hidden="true" />
               </span>
               <div>

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Check, Mail, MapPin, Truck } from 'lucide-react'
 import { useLocation, useParams } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
@@ -12,12 +12,39 @@ export default function OrderConfirmation() {
   const { id } = useParams()
   const location = useLocation()
   const { clearCart } = useCart()
-  const order = location.state?.order ?? getOrder(id)
+  const [order, setOrder] = useState(location.state?.order ?? null)
+  const [loading, setLoading] = useState(!location.state?.order)
+
+  useEffect(() => {
+    if (location.state?.order) return
+    let cancelled = false
+    getOrder(id)
+      .then((found) => {
+        if (!cancelled) setOrder(found)
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [id, location.state])
+
   const orderId = order?.id
 
   useEffect(() => {
     if (orderId) clearCart()
   }, [orderId, clearCart])
+
+  if (loading) {
+    return (
+      <PageTransition>
+        <section className="mx-auto max-w-3xl px-5 py-32 sm:px-8">
+          <p className="text-center text-ink-soft">Loading your order…</p>
+        </section>
+      </PageTransition>
+    )
+  }
 
   if (!order) {
     return (

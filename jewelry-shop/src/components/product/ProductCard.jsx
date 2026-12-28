@@ -38,7 +38,7 @@ export default function ProductCard({ product, index = 0 }) {
       transition={{ duration: 0.55, delay: Math.min(index * 0.07, 0.4), ease: [0.22, 1, 0.36, 1] }}
       className="group flex flex-col"
     >
-      <div className="relative overflow-hidden rounded-2xl border border-blush-deep/60 bg-blush/30">
+      <div className="relative overflow-hidden rounded-xl border border-blush-deep/70 bg-white">
         <Link
           to={`/product/${product.id}`}
           className="block aspect-[4/5]"
@@ -64,17 +64,17 @@ export default function ProductCard({ product, index = 0 }) {
         {/* Badges */}
         <div className="pointer-events-none absolute left-3 top-3 flex flex-col gap-1.5">
           {product.newArrival && (
-            <span className="rounded-full bg-plum px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-noir">
+            <span className="rounded-full bg-plum px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-noir">
               New
             </span>
           )}
           {hasDiscount && (
-            <span className="rounded-full bg-gold px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-noir">
+            <span className="rounded-full bg-noir px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
               Sale
             </span>
           )}
           {!product.inStock && (
-            <span className="rounded-full bg-noir/80 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-ink">
+            <span className="rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink">
               Sold out
             </span>
           )}
@@ -86,7 +86,7 @@ export default function ProductCard({ product, index = 0 }) {
           onClick={() => toggle(product)}
           aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
           aria-pressed={saved}
-          className="absolute right-3 top-3 flex size-10 items-center justify-center rounded-full bg-blush/85 text-ink backdrop-blur transition hover:bg-blush hover:text-gold"
+          className="absolute right-3 top-3 flex size-10 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm backdrop-blur transition hover:bg-white hover:text-gold"
         >
           <motion.span
             key={saved ? 'saved' : 'unsaved'}
@@ -103,7 +103,7 @@ export default function ProductCard({ product, index = 0 }) {
           <button
             type="button"
             onClick={() => openQuickView(product)}
-            className="pointer-events-auto flex size-10 items-center justify-center rounded-full bg-blush/90 text-ink backdrop-blur transition hover:bg-blush max-sm:hidden"
+            className="pointer-events-auto flex size-10 items-center justify-center rounded-full bg-white/95 text-ink shadow-sm backdrop-blur transition hover:bg-white max-sm:hidden"
             aria-label={`Quick view ${product.name}`}
           >
             <Eye size={16} />
@@ -112,7 +112,7 @@ export default function ProductCard({ product, index = 0 }) {
             type="button"
             onClick={handleAdd}
             disabled={!product.inStock}
-            className="pointer-events-auto flex flex-1 items-center justify-center gap-2 rounded-full bg-ink/90 px-3 py-2.5 text-[11px] uppercase tracking-[0.2em] text-cream backdrop-blur transition hover:bg-ink disabled:cursor-not-allowed disabled:opacity-60 sm:px-4"
+            className="pointer-events-auto flex flex-1 items-center justify-center gap-2 rounded-lg bg-noir px-3 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur transition hover:bg-gold-deep disabled:cursor-not-allowed disabled:opacity-60 sm:px-4"
             aria-label={`Add ${product.name} to bag`}
           >
             <AnimatePresence mode="wait" initial={false}>
@@ -146,16 +146,16 @@ export default function ProductCard({ product, index = 0 }) {
       {/* Meta */}
       <div className="mt-4 flex flex-col gap-1.5">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="font-display text-lg leading-snug text-ink">
+          <h3 className="text-base font-semibold leading-snug text-ink">
             <Link to={`/product/${product.id}`} className="transition hover:text-gold">
               {product.name}
             </Link>
           </h3>
-          <div className="flex shrink-0 items-baseline gap-2 pt-1">
+          <div className="flex shrink-0 items-baseline gap-2 pt-0.5">
             {hasDiscount && (
               <span className="hidden text-xs text-mauve line-through md:block">{formatPrice(product.oldPrice)}</span>
             )}
-            <span className="text-sm font-medium text-ink">{formatPrice(product.price)}</span>
+            <span className="text-sm font-semibold text-ink">{formatPrice(product.price)}</span>
           </div>
         </div>
         <p className="text-xs tracking-wide text-ink-soft">

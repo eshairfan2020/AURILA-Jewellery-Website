@@ -22,7 +22,7 @@ export default function ChatProductCard({ product }) {
           <span className="text-sm font-medium text-ink">{formatPrice(product.price)}</span>
           <Link
             to={`/product/${product.id}`}
-            className="flex items-center gap-1 rounded-full bg-ink px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] text-cream transition hover:bg-plum"
+            className="flex items-center gap-1 rounded-full bg-noir px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] text-white transition hover:bg-gold-deep"
           >
             View Product <ArrowRight size={11} aria-hidden="true" />
           </Link>

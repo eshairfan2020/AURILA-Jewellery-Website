@@ -16,7 +16,7 @@ export default function Stylist() {
 
   return (
     <PageTransition>
-      <section className="mx-auto max-w-7xl px-5 pb-16 pt-32 sm:px-8">
+      <section className="mx-auto max-w-7xl px-5 pb-16 pt-10 sm:px-8 sm:pt-14">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <Reveal className="flex flex-col justify-center">
             <p className="eyebrow">
@@ -58,11 +58,11 @@ export default function Stylist() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="flex h-[640px] flex-col overflow-hidden rounded-[2rem] border border-blush-deep bg-cream shadow-xl shadow-noir/10"
+            className="flex h-[640px] flex-col overflow-hidden rounded-2xl border border-blush-deep bg-white shadow-xl shadow-noir/10"
           >
             <header className="flex items-center justify-between gap-3 border-b border-blush-deep/70 bg-blush/50 px-6 py-4">
               <div className="flex items-center gap-3">
-                <span className="flex size-10 items-center justify-center rounded-full bg-gold text-noir">
+                <span className="flex size-10 items-center justify-center rounded-full bg-noir text-white">
                   <Sparkles size={17} aria-hidden="true" />
                 </span>
                 <div>

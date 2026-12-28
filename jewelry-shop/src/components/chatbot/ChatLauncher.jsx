@@ -23,7 +23,7 @@ export default function ChatLauncher() {
         transition={{ delay: 1, type: 'spring', stiffness: 320, damping: 22 }}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.94 }}
-        className="fixed bottom-6 right-5 z-[76] flex size-14 items-center justify-center rounded-full bg-gold text-noir shadow-xl shadow-noir/40 transition-colors hover:bg-plum sm:right-6"
+        className="fixed bottom-6 right-5 z-[76] flex size-14 items-center justify-center rounded-full bg-noir text-white shadow-xl shadow-noir/30 transition-colors hover:bg-gold-deep sm:right-6"
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.span

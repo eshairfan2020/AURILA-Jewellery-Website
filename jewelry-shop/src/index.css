@@ -1,20 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-sans: "Jost", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
 
-  /* Palette: deep black surfaces, champagne-gold accents, warm ivory ink (from the logo) */
-  --color-cream: #0a0806;
-  --color-blush: #15110c;
-  --color-blush-deep: #3b2e1c;
-  --color-mauve: #a8957a;
-  --color-plum: #e6cb98;
-  --color-gold: #d4af6e;
-  --color-gold-deep: #b08c48;
-  --color-ink: #f5e9d2;
-  --color-ink-soft: #b9a88e;
-  --color-noir: #0a0806;
+  /* Palette: warm off-white page, white cards, deep espresso, blush and antique gold */
+  --color-cream: #f2f1f3;
+  --color-blush: #ffffff;
+  --color-blush-deep: #e5dfe2;
+  --color-mauve: #7d7470;
+  --color-plum: #eedde2;
+  --color-gold: #8d6b3f;
+  --color-gold-deep: #6f5330;
+  --color-ink: #1d1a17;
+  --color-ink-soft: #625a54;
+  --color-noir: #2b2118;
 }
 
 @layer base {
@@ -26,8 +27,16 @@
     @apply bg-cream font-sans text-ink antialiased;
   }
 
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
   ::selection {
-    @apply bg-gold text-noir;
+    @apply bg-gold text-white;
   }
 
   :focus-visible {
@@ -44,15 +53,19 @@
 
 @layer components {
   .eyebrow {
-    @apply inline-flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.34em] text-gold;
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold;
+  }
+
+  .eyebrow > span:first-child {
+    display: none;
   }
 
   .display-title {
-    @apply font-display text-4xl leading-[1.08] text-ink md:text-5xl;
+    @apply font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-ink md:text-5xl;
   }
 
   .input-base {
-    @apply w-full rounded-full border border-blush-deep bg-blush px-5 py-3 text-sm text-ink placeholder:text-mauve transition focus:border-gold focus:outline-none;
+    @apply w-full rounded-lg border border-blush-deep bg-blush px-4 py-3 text-sm text-ink placeholder:text-mauve transition focus:border-gold focus:outline-none;
   }
 
   /* Fine film grain for photo cards. */
@@ -61,5 +74,24 @@
     mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
     background-size: 180px 180px;
+  }
+
+  .marquee-track {
+    animation: marquee 32s linear infinite;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
   }
 }

@@ -9,6 +9,9 @@ const localRing = (file) => `/images/rings/${file}.jpg`
 const localWedding = (file) => `/images/wedding/${file}.jpg`
 
 export const products = [
+  // =========================================================================
+  // RINGS
+  // =========================================================================
   {
     id: 'muse-gold-bands',
     name: 'Muse Gold Band Ring',
@@ -17,8 +20,8 @@ export const products = [
     images: [localRing('muse-gold-bands')],
     designs: ['Dome', 'Ribbon', 'Leaf', 'Twist', 'Open Cut-Out', 'Textured Band'],
     description:
-      'A sculptural gold band in domes, ribbons, leaves or open cut-outs. Each shape is hand-polished so the light moves across the surface.',
-    material: '18k Gold Vermeil',
+      'A sculptural gold-plated band in domes, ribbons, leaves or open cut-outs. Each shape is hand-polished so the light moves across the surface.',
+    material: '18k Gold Plated',
     gemstone: 'None',
     sizes: ['5', '6', '7', '8', '9'],
     metalTones: ['Yellow Gold'],
@@ -38,9 +41,9 @@ export const products = [
     images: [localRing('nacre-heart-oval')],
     designs: ['Heart – Pink', 'Heart – Ivory', 'Oval – Sand', 'Oval – Ruby', 'Triangle – Lilac', 'Square – Sky'],
     description:
-      'Smooth mother-of-pearl inlaid in hearts, ovals, triangles and squares with a slim gold rim. Soft pastel shine for every day.',
-    material: '18k Gold Vermeil',
-    gemstone: 'Mother of Pearl',
+      'Smooth faux mother-of-pearl inlaid in hearts, ovals, triangles and squares with a slim gold-plated rim. Soft pastel shine for every day.',
+    material: '18k Gold Plated',
+    gemstone: 'Faux Pearl',
     sizes: ['5', '6', '7', '8', '9'],
     metalTones: ['Yellow Gold'],
     occasions: ['everyday', 'gifts'],
@@ -59,9 +62,9 @@ export const products = [
     images: [localRing('blanche-pearl-blossom')],
     designs: ['Five-Petal Pearl', 'Star Blossom', 'Pearl Cluster', 'Twin Flower'],
     description:
-      'White mother-of-pearl petals open around a pearl centre with a halo of fine crystals. A quiet statement for day or evening.',
-    material: '18k Gold Vermeil',
-    gemstone: 'Pearl',
+      'Ivory petals open around a faux pearl centre with a halo of fine zircon crystals. A quiet statement for day or evening.',
+    material: '18k Gold Plated',
+    gemstone: 'Faux Pearl',
     sizes: ['5', '6', '7', '8', '9'],
     metalTones: ['Yellow Gold'],
     occasions: ['wedding', 'gifts', 'everyday'],
@@ -80,9 +83,9 @@ export const products = [
     images: [localRing('jardin-enamel-flower')],
     designs: ['Ruby Red', 'Blush Pink', 'Emerald Green', 'Turquoise', 'Lilac', 'Golden'],
     description:
-      'Enamel flower petals in ruby red, rose, emerald, turquoise and lilac, each centred with a pearl. Bright colour with a fine gold edge.',
-    material: '18k Gold Vermeil',
-    gemstone: 'Pearl',
+      'Enamel flower petals in ruby red, rose, emerald, turquoise and lilac, each centred with a faux pearl. Bright colour with a fine gold-tone edge.',
+    material: '18k Gold Plated',
+    gemstone: 'Faux Pearl',
     sizes: ['5', '6', '7', '8', '9'],
     metalTones: ['Yellow Gold'],
     occasions: ['festive', 'gifts'],
@@ -101,8 +104,8 @@ export const products = [
     images: [localRing('verve-gold-sculptural')],
     designs: ['Coil', 'Twin Leaf', 'Shell', 'Knot', 'Bow', 'Wavy Band'],
     description:
-      'A bold gold statement ring with polished coils, knots, leaves and shell shapes. Made for hands that like to stand out.',
-    material: '18k Gold Vermeil',
+      'A bold gold-tone statement ring with polished coils, knots, leaves and shell shapes. Made for hands that like to stand out.',
+    material: '18k Gold Plated',
     gemstone: 'None',
     sizes: ['5', '6', '7', '8', '9'],
     metalTones: ['Yellow Gold'],
@@ -122,9 +125,9 @@ export const products = [
     images: [localRing('lumen-pave-drop')],
     designs: ['Heart', 'Teardrop', 'Leaf', 'Square', 'Open Band'],
     description:
-      'Gold rings set with pavé crystal drops, hearts, squares and leaves. Slim bands with just enough sparkle for every hand.',
-    material: '18k Gold Vermeil',
-    gemstone: 'Crystal',
+      'Gold-plated rings set with pavé zircon drops, hearts, squares and leaves. Slim bands with just enough sparkle for every hand.',
+    material: '18k Gold Plated',
+    gemstone: 'Zircon Crystal',
     sizes: ['5', '6', '7', '8', '9'],
     metalTones: ['Yellow Gold'],
     occasions: ['wedding', 'everyday', 'gifts'],
@@ -143,9 +146,9 @@ export const products = [
     images: [localRing('duo-pave-ring')],
     designs: ['Interlock', 'Bow', 'Fan', 'Leaf', 'Rectangular Link'],
     description:
-      'Two-tone rings in gold and silver tone, lined with fine pavé crystals. Choose the linked, bow or fan shape you love.',
-    material: '18k Gold Vermeil',
-    gemstone: 'Crystal',
+      'Two-tone rings in gold and silver plating, lined with fine pavé zircon crystals. Choose the linked, bow or fan shape you love.',
+    material: '18k Gold Plated',
+    gemstone: 'Zircon Crystal',
     sizes: ['5', '6', '7', '8', '9'],
     metalTones: ['Yellow Gold', 'Silver'],
     occasions: ['festive', 'gifts', 'everyday'],
@@ -164,11 +167,11 @@ export const products = [
     images: [localRing('etoile-pearl-crystal')],
     designs: ['Silver Flower', 'Gold Leaf', 'Pearl Bow', 'Crystal Star', 'Twin Stone'],
     description:
-      'Silver and gold tone florals, leaves and bows set with small pearls and clear crystals. Delicate shapes that stack well.',
-    material: 'White Gold',
-    gemstone: 'Pearl',
+      'Silver and gold-tone florals, leaves and bows set with small faux pearls and clear zircon crystals. Delicate shapes that stack well.',
+    material: 'Rhodium Plated',
+    gemstone: 'Faux Pearl',
     sizes: ['5', '6', '7', '8', '9'],
-    metalTones: ['White Gold', 'Yellow Gold'],
+    metalTones: ['Silver', 'Yellow Gold'],
     occasions: ['wedding', 'gifts', 'festive'],
     styles: ['classic', 'minimal'],
     rating: 4.8,
@@ -185,9 +188,9 @@ export const products = [
     images: [localRing('golden-fleur-pearl')],
     designs: ['Five-Petal', 'Hammered Disc', 'Sunburst', 'Ruffle Flower', 'Star Flower'],
     description:
-      'Gold flowers, hammered discs and sunburst settings, each finished with a white pearl. Warm, textured and easy to wear.',
-    material: '18k Gold Vermeil',
-    gemstone: 'Pearl',
+      'Gold-plated flowers, hammered discs and sunburst settings, each finished with a white faux pearl. Warm, textured and easy to wear.',
+    material: '18k Gold Plated',
+    gemstone: 'Faux Pearl',
     sizes: ['5', '6', '7', '8', '9'],
     metalTones: ['Yellow Gold'],
     occasions: ['wedding', 'gifts', 'festive'],
@@ -198,6 +201,10 @@ export const products = [
     newArrival: true,
     inStock: true,
   },
+
+  // =========================================================================
+  // BRACELETS
+  // =========================================================================
   {
     id: 'eclat-drop-crystal',
     name: 'Éclat Drop Crystal Bracelet',
@@ -205,9 +212,9 @@ export const products = [
     price: 480,
     images: [local('eclat-drop-crystal')],
     description:
-      'A fine silver bead chain scattered with marquise-cut crystal drops and polished silver beads. Light on the wrist and made to catch every movement.',
-    material: 'Sterling Silver',
-    gemstone: 'Crystal',
+      'A fine silver-plated bead chain scattered with marquise-cut zircon drops and polished silver-tone beads. Light on the wrist and made to catch every movement.',
+    material: 'Rhodium Plated',
+    gemstone: 'Zircon Crystal',
     sizes: ['S', 'M', 'L'],
     metalTones: ['Silver'],
     occasions: ['everyday', 'gifts'],
@@ -225,9 +232,9 @@ export const products = [
     price: 520,
     images: [local('aria-baguette-charm')],
     description:
-      'Round and baguette crystals dangle along a delicate silver chain, finished with a lobster clasp. A soft shimmer for day or evening.',
-    material: 'Sterling Silver',
-    gemstone: 'Crystal',
+      'Round and baguette zircon crystals dangle along a delicate silver-plated chain, finished with a lobster clasp. A soft shimmer for day or evening.',
+    material: 'Rhodium Plated',
+    gemstone: 'Zircon Crystal',
     sizes: ['S', 'M', 'L'],
     metalTones: ['Silver'],
     occasions: ['festive', 'gifts'],
@@ -245,9 +252,9 @@ export const products = [
     price: 640,
     images: [local('ember-leaf-beaded')],
     description:
-      'Hand-linked gold leaf plates carry rows of red, black or multicolour beads. Choose the shade that matches your mood.',
-    material: '18k Gold Vermeil',
-    gemstone: 'Onyx',
+      'Hand-linked gold-plated leaf plates carry rows of red, black or multicolour beads. Choose the shade that matches your mood.',
+    material: '18k Gold Plated',
+    gemstone: 'Colored Stones',
     sizes: ['S', 'M', 'L'],
     metalTones: ['Yellow Gold'],
     occasions: ['festive', 'everyday'],
@@ -265,9 +272,9 @@ export const products = [
     price: 890,
     images: [local('lumina-rainbow-tennis')],
     description:
-      'A gold crystal line bracelet dotted with bright clusters of blue, pink, yellow and red stones. Playful colour in a fine, flexible setting.',
-    material: '18k Gold Vermeil',
-    gemstone: 'Crystal',
+      'A gold-plated crystal line bracelet dotted with bright clusters of blue, pink, yellow and red stones. Playful colour in a fine, flexible setting.',
+    material: '18k Gold Plated',
+    gemstone: 'Zircon Crystal',
     sizes: ['S', 'M', 'L'],
     metalTones: ['Yellow Gold'],
     occasions: ['festive', 'gifts', 'wedding'],
@@ -285,8 +292,8 @@ export const products = [
     price: 420,
     images: [local('fleur-butterfly-charm')],
     description:
-      'Silver flowers, butterflies and stars charm a slim chain, finished with a tiny bell. Personal, playful and easy to layer.',
-    material: 'Sterling Silver',
+      'Silver-plated flowers, butterflies and stars charm a slim chain, finished with a tiny bell. Personal, playful and easy to layer.',
+    material: 'Rhodium Plated',
     gemstone: 'None',
     sizes: ['S', 'M', 'L'],
     metalTones: ['Silver'],
@@ -305,9 +312,9 @@ export const products = [
     price: 600,
     images: [local('duo-heart-beaded')],
     description:
-      'Two strands of gold beads and coloured stones meet at a polished gold heart. Wear it as a double wrap or a delicate duo.',
-    material: '18k Gold Vermeil',
-    gemstone: 'Onyx',
+      'Two strands of gold-tone beads and coloured stones meet at a polished gold-plated heart. Wear it as a double wrap or a delicate duo.',
+    material: '18k Gold Plated',
+    gemstone: 'Colored Stones',
     sizes: ['S', 'M', 'L'],
     metalTones: ['Yellow Gold'],
     occasions: ['gifts', 'festive', 'everyday'],
@@ -325,9 +332,9 @@ export const products = [
     price: 580,
     images: [local('rubra-oval-bead')],
     description:
-      'Deep red oval beads alternate with warm gold spacers on layered chains. Rich colour and an easy drape.',
-    material: '18k Gold Vermeil',
-    gemstone: 'Chalcedony',
+      'Deep red oval beads alternate with warm gold-plated spacers on layered chains. Rich colour and an easy drape.',
+    material: '18k Gold Plated',
+    gemstone: 'Colored Stones',
     sizes: ['S', 'M', 'L'],
     metalTones: ['Yellow Gold'],
     occasions: ['festive', 'wedding', 'gifts'],
@@ -345,8 +352,8 @@ export const products = [
     price: 450,
     images: [local('laurel-leaf-chain')],
     description:
-      'A fluid row of polished gold leaves linked by hand, finished with an adjustable clasp. A timeless piece that layers well with a watch.',
-    material: '18k Gold Vermeil',
+      'A fluid row of polished gold-plated leaves linked by hand, finished with an adjustable clasp. A timeless piece that layers well with a watch.',
+    material: '18k Gold Plated',
     gemstone: 'None',
     sizes: ['S', 'M', 'L'],
     metalTones: ['Yellow Gold'],
@@ -358,16 +365,21 @@ export const products = [
     newArrival: false,
     inStock: true,
   },
+
+  // =========================================================================
+  // BRIDAL & ARTIFICIAL JEWELLERY SETS (Matches Uploaded Photos 1–10)
+  // =========================================================================
   {
+    // Image 1: Gold-plated oval cabochon pearl necklace, drop earrings & maang tikka
     id: 'pearl-polki-bridal-set',
     name: 'Pearl Polki Bridal Set',
     category: 'bridal',
     price: 1650,
     images: [localWedding('pearl-polki-bridal-set')],
     description:
-      'A gold-tone bridal set with pearl polki necklace, matching chandelier earrings and a maang tikka. Warm light for the wedding day and every function after.',
+      'An artificial gold-plated bridal set featuring an oval faux-pearl pendant necklace, matching chandelier earrings and a maang tikka edged with pearl drops.',
     material: '22k Gold Plated',
-    gemstone: 'Pearl',
+    gemstone: 'Faux Pearl',
     metalTones: ['Yellow Gold'],
     occasions: ['wedding', 'festive', 'gifts'],
     styles: ['traditional', 'bold'],
@@ -378,15 +390,16 @@ export const products = [
     inStock: true,
   },
   {
+    // Image 2: Rose gold scalloped pearl-cluster choker, earrings & maang tikka
     id: 'rose-gold-crystal-bridal-set',
     name: 'Rose Gold Crystal Bridal Set',
     category: 'bridal',
     price: 1480,
     images: [localWedding('rose-gold-crystal-bridal-set')],
     description:
-      'A rose gold-tone choker, earrings and maang tikka, each set with pearl and crystal clusters. Soft rose light that suits a cream or blush outfit.',
+      'A rose gold-plated artificial choker, drop earrings and maang tikka, each set with faux-pearl clusters and sparkling crystal halos. Soft rose light for cream or blush outfits.',
     material: 'Rose Gold Plated',
-    gemstone: 'Crystal',
+    gemstone: 'Faux Pearl',
     metalTones: ['Rose Gold'],
     occasions: ['wedding', 'festive', 'gifts'],
     styles: ['traditional', 'classic'],
@@ -397,15 +410,16 @@ export const products = [
     inStock: true,
   },
   {
+    // Image 3: Silver-plated mint green rectangular stone necklace, earrings & maang tikka
     id: 'mint-silver-bridal-set',
     name: 'Mint Silver Bridal Set',
     category: 'bridal',
     price: 1420,
     images: [localWedding('mint-silver-bridal-set')],
     description:
-      'Silver-tone necklace, earrings and maang tikka with mint green stones and clear crystal flowers. Cool, quiet colour for a day wedding.',
-    material: 'Sterling Silver',
-    gemstone: 'Crystal',
+      'Silver-plated artificial necklace, earrings and maang tikka set with mint-green emerald-cut stones and clear zircon crystal flowers. Cool, refreshing colour for a day wedding.',
+    material: 'Rhodium Plated',
+    gemstone: 'Zircon Crystal',
     metalTones: ['Silver'],
     occasions: ['wedding', 'festive', 'everyday'],
     styles: ['classic', 'minimal'],
@@ -416,15 +430,16 @@ export const products = [
     inStock: true,
   },
   {
+    // Image 4: Silver-plated teardrop clear crystal necklace, earrings & maang tikka
     id: 'crystal-silver-bridal-set',
     name: 'Crystal Silver Bridal Set',
     category: 'bridal',
     price: 1520,
     images: [localWedding('crystal-silver-bridal-set')],
     description:
-      'A silver-tone set in clear crystal: flower links on the necklace, oval drop earrings and a matching maang tikka. Made for white and ivory outfits.',
-    material: 'Sterling Silver',
-    gemstone: 'Crystal',
+      'A rhodium-plated artificial set in clear American diamond crystals: floral links on the necklace, teardrop halo earrings and a matching maang tikka for white and ivory outfits.',
+    material: 'Rhodium Plated',
+    gemstone: 'Zircon Crystal',
     metalTones: ['Silver'],
     occasions: ['wedding', 'festive', 'gifts'],
     styles: ['classic', 'traditional'],
@@ -435,15 +450,16 @@ export const products = [
     inStock: true,
   },
   {
+    // Image 6: Gold/rose-gold plated deep royal blue rectangular & pear stone set
     id: 'sapphire-gold-bridal-set',
     name: 'Sapphire Gold Bridal Set',
     category: 'bridal',
     price: 1560,
     images: [localWedding('sapphire-gold-bridal-set')],
     description:
-      'Deep blue sapphire-tone stones in gold-tone settings: a fine link necklace, drop earrings and a maang tikka. Strong colour for an evening wedding.',
+      'Deep sapphire-blue artificial stones in a gold-plated setting: a floral link chain necklace, rectangular drop earrings with pear dangles and a matching maang tikka.',
     material: '22k Gold Plated',
-    gemstone: 'Sapphire',
+    gemstone: 'Colored Stones',
     metalTones: ['Yellow Gold'],
     occasions: ['wedding', 'festive'],
     styles: ['bold', 'traditional'],
@@ -454,15 +470,16 @@ export const products = [
     inStock: true,
   },
   {
+    // Image 5: Rose gold plated pear-cut soft pink stone necklace, earrings & maang tikka
     id: 'pink-tourmaline-bridal-set',
     name: 'Pink Tourmaline Bridal Set',
     category: 'bridal',
     price: 1380,
     images: [localWedding('pink-tourmaline-bridal-set')],
     description:
-      'Rose gold-tone necklace, earrings and maang tikka with pear-cut pink stones and tiny crystal halos. A gentle choice for a pastel lehenga or saree.',
+      'Rose gold-plated artificial necklace, earrings and maang tikka with pear-cut pastel pink stones and tiny crystal halos. A gentle choice for a pastel lehenga or saree.',
     material: 'Rose Gold Plated',
-    gemstone: 'Tourmaline',
+    gemstone: 'Colored Stones',
     metalTones: ['Rose Gold'],
     occasions: ['wedding', 'gifts', 'everyday'],
     styles: ['classic', 'minimal'],
@@ -473,15 +490,16 @@ export const products = [
     inStock: true,
   },
   {
+    // Image 7: Gold-plated square ruby-red stone choker, earrings & maang tikka
     id: 'ruby-gold-bridal-set',
     name: 'Ruby Gold Bridal Set',
     category: 'bridal',
     price: 1460,
     images: [localWedding('ruby-gold-bridal-set')],
     description:
-      'Square ruby-red stones line a gold-tone choker, with matching earrings and a small maang tikka. Bright red with a neat, light edge.',
+      'Square ruby-red artificial stones line a gold-plated choker edged with pearl clusters, paired with two-tier drop earrings and a neat maang tikka.',
     material: '22k Gold Plated',
-    gemstone: 'Ruby',
+    gemstone: 'Colored Stones',
     metalTones: ['Yellow Gold'],
     occasions: ['wedding', 'festive'],
     styles: ['bold', 'traditional'],
@@ -492,15 +510,16 @@ export const products = [
     inStock: true,
   },
   {
+    // Image 8: Heavy gold-plated ruby kundan choker, long earrings, maang tikka & jhoomar/passa
     id: 'ruby-kundan-bridal-set',
     name: 'Ruby Kundan Bridal Set',
     category: 'bridal',
     price: 1950,
     images: [localWedding('ruby-kundan-bridal-set')],
     description:
-      'A full bridal set: wide kundan choker, long earrings, maang tikka and a jhoomar with ruby stones and red bead drops. Made for the main ceremony.',
+      'A grand four-piece artificial bridal set: wide kundan-style choker, long statement earrings, maang tikka and a side jhoomar with ruby-red stones and red bead drops.',
     material: '22k Gold Plated',
-    gemstone: 'Ruby',
+    gemstone: 'Kundan & Stones',
     metalTones: ['Yellow Gold'],
     occasions: ['wedding', 'festive'],
     styles: ['traditional', 'bold'],
@@ -511,15 +530,16 @@ export const products = [
     inStock: true,
   },
   {
+    // Image 9: Heavy gold-plated pearl & kundan choker, earrings, maang tikka & jhoomar/passa
     id: 'pearl-passas-bridal-set',
     name: 'Pearl Passas Bridal Set',
     category: 'bridal',
     price: 2100,
     images: [localWedding('pearl-passas-bridal-set')],
     description:
-      'A gold-tone bridal set with a pearl choker, long earrings, a jhoomar and a matching passas for the hair line. Full coverage for the wedding day.',
+      'A royal gold-plated artificial bridal set featuring an intricate pearl-and-crystal choker, chandelier earrings, maang tikka and a cascading side passa for full bridal glamour.',
     material: '22k Gold Plated',
-    gemstone: 'Pearl',
+    gemstone: 'Faux Pearl',
     metalTones: ['Yellow Gold'],
     occasions: ['wedding', 'festive'],
     styles: ['traditional', 'bold'],
@@ -530,15 +550,16 @@ export const products = [
     inStock: true,
   },
   {
+    // Image 10: Rose gold plated square champagne/peach stone necklace, earrings & maang tikka
     id: 'rose-gold-champagne-bridal-set',
     name: 'Rose Gold Champagne Stone Bridal Set',
     category: 'bridal',
     price: 1380,
     images: [localWedding('rose-gold-champagne-bridal-set')],
     description:
-      'Rose gold-tone necklace, earrings and maang tikka set with square champagne stones and tiny crystal flowers. A soft, modern bridal look.',
+      'Rose gold-plated artificial necklace, drop earrings and maang tikka set with cushion-square champagne stones and crystal floral accents. A soft, modern bridal look.',
     material: 'Rose Gold Plated',
-    gemstone: 'Crystal',
+    gemstone: 'Zircon Crystal',
     metalTones: ['Rose Gold'],
     occasions: ['wedding', 'gifts', 'everyday'],
     styles: ['classic', 'minimal'],
@@ -555,9 +576,9 @@ export const products = [
     price: 1250,
     images: [localWedding('pearl-starburst-silver-set')],
     description:
-      'A silver-tone crystal choker edged with pearls, with round starburst earrings. Light and bright for a reception or an engagement.',
-    material: 'Sterling Silver',
-    gemstone: 'Pearl',
+      'A rhodium-plated crystal choker edged with faux pearls, paired with round starburst earrings. Light and bright for a reception or engagement.',
+    material: 'Rhodium Plated',
+    gemstone: 'Faux Pearl',
     metalTones: ['Silver'],
     occasions: ['wedding', 'festive', 'gifts'],
     styles: ['classic', 'bold'],
@@ -574,9 +595,9 @@ export const products = [
     price: 1750,
     images: [localWedding('pearl-chandbali-gold-set')],
     description:
-      'A gold-tone pendant necklace, chandbali earrings and a maang tikka, each set with oval pearls and pearl drops. Warm and regal in soft light.',
+      'A gold-plated pendant necklace, chandbali earrings and a maang tikka, each set with oval faux pearls and pearl drops. Warm and regal in soft light.',
     material: '22k Gold Plated',
-    gemstone: 'Pearl',
+    gemstone: 'Faux Pearl',
     metalTones: ['Yellow Gold'],
     occasions: ['wedding', 'festive', 'gifts'],
     styles: ['traditional', 'bold'],
@@ -593,9 +614,9 @@ export const products = [
     price: 1880,
     images: [localWedding('navratna-gold-bridal-set')],
     description:
-      'Gold-tone necklace, earrings and maang tikka with flower medallions in red, green, pink and orange stones, finished with pearl drops. Joyful colour for a festive wedding.',
+      'Gold-plated artificial necklace, earrings and maang tikka with flower medallions in red, green, pink and orange stones, finished with faux pearl drops.',
     material: '22k Gold Plated',
-    gemstone: 'Mixed Stones',
+    gemstone: 'Colored Stones',
     metalTones: ['Yellow Gold'],
     occasions: ['wedding', 'festive'],
     styles: ['traditional', 'bold'],
@@ -612,9 +633,9 @@ export const products = [
     price: 1620,
     images: [localWedding('crystal-gold-bracelet-bridal-set')],
     description:
-      'A four-piece set: gold-tone crystal necklace, drop earrings, maang tikka and a matching bracelet. Clear stones that catch every light.',
+      'A four-piece artificial set: gold-plated crystal necklace, drop earrings, maang tikka and a matching bracelet. Clear zircon stones that catch every light.',
     material: '22k Gold Plated',
-    gemstone: 'Crystal',
+    gemstone: 'Zircon Crystal',
     metalTones: ['Yellow Gold'],
     occasions: ['wedding', 'festive', 'gifts'],
     styles: ['classic', 'traditional'],
@@ -631,9 +652,9 @@ export const products = [
     price: 1520,
     images: [localWedding('rose-gold-crystal-choker-set')],
     description:
-      'A rose gold-tone crystal choker with pearl drops, with matching starburst earrings. A neat, bright set for the reception.',
+      'A rose gold-plated artificial crystal choker with faux pearl drops and matching starburst earrings. A neat, bright set for the reception.',
     material: 'Rose Gold Plated',
-    gemstone: 'Crystal',
+    gemstone: 'Zircon Crystal',
     metalTones: ['Rose Gold'],
     occasions: ['wedding', 'festive'],
     styles: ['classic', 'bold'],
@@ -650,7 +671,7 @@ export const products = [
     price: 1690,
     images: [localWedding('antique-gold-temple-set')],
     description:
-      'An all-gold temple-style necklace with a flower pendant, fringe drops and matching fringe earrings. Rich antique gold for a traditional ceremony.',
+      'An all-gold antique-plated temple-style necklace with a flower pendant, fringe drops and matching fringe earrings for a traditional ceremony.',
     material: '22k Gold Plated',
     gemstone: 'None',
     metalTones: ['Yellow Gold'],
@@ -669,9 +690,9 @@ export const products = [
     price: 1580,
     images: [localWedding('silver-flower-crystal-bridal-set')],
     description:
-      'Silver-tone necklace, earrings and maang tikka with crystal flower motifs and pear drops. Cool white sparkle for an ivory or pastel outfit.',
-    material: 'Sterling Silver',
-    gemstone: 'Crystal',
+      'Rhodium-plated artificial necklace, earrings and maang tikka with crystal flower motifs and pear drops. Cool white sparkle for an ivory or pastel outfit.',
+    material: 'Rhodium Plated',
+    gemstone: 'Zircon Crystal',
     metalTones: ['Silver'],
     occasions: ['wedding', 'festive', 'gifts'],
     styles: ['classic', 'traditional'],
@@ -692,7 +713,7 @@ export const CATEGORIES = [
     image: localRing('blanche-pearl-blossom'),
     width: 800,
     height: 1225,
-    alt: 'Gold rings with pearl blossoms, crystals and pavé stones arranged on ivory linen',
+    alt: 'Gold-plated rings with pearl blossoms, crystals and pavé stones arranged on ivory linen',
     blurb: 'Pearl blossoms, sculpted bands and pavé stones — each one made to catch the light on your hand.',
   },
   {
@@ -703,8 +724,19 @@ export const CATEGORIES = [
     image: local('laurel-leaf-chain'),
     width: 800,
     height: 1417,
-    alt: 'Four gold laurel-leaf chain bracelets in yellow, rose and white gold on cream velvet rolls',
+    alt: 'Four gold-plated laurel-leaf chain bracelets in yellow, rose and silver tones on cream velvet rolls',
     blurb: 'Leaf chains, pearl strands and cuffs. Wear one alone, or layer them together.',
+  },
+  {
+    value: 'bridal',
+    label: 'Bridal Sets',
+    title: 'Bridal',
+    accent: 'splendour',
+    image: localWedding('pearl-polki-bridal-set'),
+    width: 800,
+    height: 1080,
+    alt: 'Gold-plated bridal necklace, earrings and maang tikka set with faux pearls and crystals',
+    blurb: 'Kundan chokers, zircon sets and passa ensembles — crafted for every wedding celebration.',
   },
 ]
 
@@ -742,30 +774,24 @@ export const OCCASIONS = [
 ]
 
 export const METALS = [
-  '18k Gold Vermeil',
-  'White Gold',
-  'Sterling Silver',
+  '18k Gold Plated',
   '22k Gold Plated',
   'Rose Gold Plated',
+  'Rhodium Plated',
 ]
 
 export const GEMSTONES = [
-  'Pearl',
-  'Mother of Pearl',
-  'Onyx',
-  'Chalcedony',
-  'Crystal',
-  'Ruby',
-  'Sapphire',
-  'Tourmaline',
-  'Mixed Stones',
+  'Faux Pearl',
+  'Zircon Crystal',
+  'Kundan & Stones',
+  'Colored Stones',
 ]
 
 export const PRICE_RANGES = [
   { label: 'Under $400', min: 0, max: 400 },
   { label: '$400 – $700', min: 400, max: 700 },
-  { label: '$700 – $1,000', min: 700, max: 1000 },
-  { label: '$1,000+', min: 1000, max: Infinity },
+  { label: '$700 – $1,200', min: 700, max: 1200 },
+  { label: '$1,200+', min: 1200, max: Infinity },
 ]
 
 export const SORT_OPTIONS = [

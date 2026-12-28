@@ -137,7 +137,7 @@ export default function ChatWindow({ variant = 'panel', seedText = '' }) {
             type="submit"
             disabled={!input.trim() || typing}
             aria-label="Send message"
-            className="flex size-8 shrink-0 items-center justify-center rounded-full bg-ink text-cream transition hover:bg-plum disabled:opacity-40"
+            className="flex size-8 shrink-0 items-center justify-center rounded-full bg-noir text-white transition hover:bg-gold-deep disabled:opacity-40"
           >
             <Send size={14} />
           </button>
