@@ -26,10 +26,10 @@ export const STYLIST_QUESTIONS = {
     key: 'budget',
     text: 'What budget range are you considering?',
     options: [
-      { label: 'Under $400', value: '0-400', min: 0, max: 400 },
-      { label: '$400 – $700', value: '400-700', min: 400, max: 700 },
-      { label: '$700 – $1,000', value: '700-1000', min: 700, max: 1000 },
-      { label: '$1,000+', value: '1000-99999', min: 1000, max: Infinity },
+      { label: 'Under PKR 400', value: '0-400', min: 0, max: 400 },
+      { label: 'PKR 400 – 700', value: '400-700', min: 400, max: 700 },
+      { label: 'PKR 700 – 1,000', value: '700-1000', min: 700, max: 1000 },
+      { label: 'PKR 1,000+', value: '1000-99999', min: 1000, max: Infinity },
     ],
   },
   metal: {
@@ -264,7 +264,7 @@ export const SUGGESTIONS = [
   'Gift for her',
   'Minimal everyday pieces',
   'Help me choose a ring',
-  'Something under $100',
+  'Something under PKR 100',
 ]
 
 export { emptyProfile }

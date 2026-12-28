@@ -788,10 +788,10 @@ export const GEMSTONES = [
 ]
 
 export const PRICE_RANGES = [
-  { label: 'Under $400', min: 0, max: 400 },
-  { label: '$400 – $700', min: 400, max: 700 },
-  { label: '$700 – $1,200', min: 700, max: 1200 },
-  { label: '$1,200+', min: 1200, max: Infinity },
+  { label: 'Under PKR 400', min: 0, max: 400 },
+  { label: 'PKR 400 – 700', min: 400, max: 700 },
+  { label: 'PKR 700 – 1,200', min: 700, max: 1200 },
+  { label: 'PKR 1,200+', min: 1200, max: Infinity },
 ]
 
 export const SORT_OPTIONS = [

@@ -304,11 +304,16 @@ export default function Navbar() {
             aria-label="Sparkling Ember Jewelry home"
             className="absolute left-1/2 top-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center sm:size-14"
           >
-            <img src="/logo.png" alt="" aria-hidden="true" className="size-full object-contain" />
+            <img
+              src="/logo-black.png"
+              alt=""
+              aria-hidden="true"
+              className="size-full rounded-full object-cover"
+            />
           </Link>
 
           <div className="flex items-center gap-0.5 sm:gap-1.5">
-            <span className="mr-3 hidden text-xs font-medium text-ink-soft md:inline">$ · USD</span>
+            <span className="mr-3 hidden text-xs font-medium text-ink-soft md:inline">PK · PKR</span>
 
             <Link to="/contact" aria-label="Contact and account help" className={cn(iconButton, 'hidden sm:flex')}>
               <UserRound size={18} />
