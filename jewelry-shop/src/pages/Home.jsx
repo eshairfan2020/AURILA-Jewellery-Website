@@ -159,7 +159,7 @@ function Hero() {
 
   return (
     <section className="px-4 pt-4 sm:px-6 sm:pt-5 lg:px-8">
-      <div className="relative mx-auto min-h-[560px] max-w-[1440px] overflow-hidden rounded-2xl bg-noir sm:min-h-[620px] lg:min-h-[660px]">
+      <div className="relative mx-auto min-h-140 max-w-360 overflow-hidden rounded-2xl bg-noir sm:min-h-155 lg:min-h-165">
         <AnimatePresence mode="sync">
           <motion.img
             key={slide}
@@ -172,9 +172,9 @@ function Hero() {
             className="absolute inset-y-0 right-0 h-full w-full object-cover object-[62%_24%] sm:w-[74%] lg:w-[62%]"
           />
         </AnimatePresence>
-        <div className="absolute inset-0 bg-gradient-to-r from-noir via-noir/80 to-noir/25 sm:via-noir/45 sm:to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-r from-noir via-noir/80 to-noir/25 sm:via-noir/45 sm:to-transparent" />
 
-        <div className="relative z-10 flex min-h-[560px] flex-col justify-between p-6 sm:min-h-[620px] sm:p-10 lg:min-h-[660px] lg:p-14">
+        <div className="relative z-10 flex min-h-140 flex-col justify-between p-6 sm:min-h-155 sm:p-10 lg:min-h-165 lg:p-14">
           <div className="flex justify-end">
             <span className="rounded-full bg-white/90 px-3.5 py-1.5 text-[11px] font-medium text-ink backdrop-blur">
               {current.count}
@@ -206,7 +206,7 @@ function Hero() {
           </AnimatePresence>
 
           <div className="flex items-center gap-4">
-            <div className="h-[2px] w-full max-w-md overflow-hidden rounded-full bg-white/20">
+            <div className="h-0.5 w-full max-w-md overflow-hidden rounded-full bg-white/20">
               <motion.div
                 key={`${slide}-${paused}-${reduceMotion}`}
                 initial={{ width: '0%' }}
@@ -245,7 +245,7 @@ function PickCard({ product }) {
         <img
           src={product.images[0]}
           alt={product.name}
-          className="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] lg:h-[590px] lg:aspect-auto"
+          className="aspect-4/5 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] lg:h-147.5 lg:aspect-auto"
         />
       </Link>
 
@@ -321,7 +321,7 @@ function OurPick() {
 
   return (
     <section className="bg-plum py-16 sm:py-20">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-360 px-5 sm:px-8 lg:px-12">
         <Reveal className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">
             Our pick right now.
@@ -414,7 +414,7 @@ function Marquee() {
 function FeatureBanner() {
   return (
     <section className="px-4 py-4 sm:px-6 lg:px-8">
-      <div className="relative mx-auto flex min-h-[400px] max-w-[1440px] items-center justify-center overflow-hidden rounded-2xl sm:min-h-[520px]">
+      <div className="relative mx-auto flex min-h-100 max-w-360 items-center justify-center overflow-hidden rounded-2xl sm:min-h-130">
         <img
           src="/images/wedding/navratna-gold-bridal-set.jpg"
           alt="Model wearing a floral navratna gold-plated bridal set with pearl drops"
@@ -452,13 +452,13 @@ function FeatureBanner() {
 function StylingFeature() {
   return (
     <section className="bg-cream px-5 py-16 sm:px-8 sm:py-24">
-      <div className="mx-auto grid max-w-[1440px] gap-6 lg:grid-cols-2 lg:gap-8">
+      <div className="mx-auto grid max-w-360 gap-6 lg:grid-cols-2 lg:gap-8">
         <Reveal className="overflow-hidden rounded-2xl bg-white">
           <img
             src="/images/wedding/sapphire-gold-bridal-set.jpg"
             alt="Model wearing a sapphire-blue and gold bridal necklace set"
             loading="lazy"
-            className="h-[360px] w-full object-cover object-[50%_25%] sm:h-[480px] lg:h-[560px]"
+            className="h-90 w-full object-cover object-[50%_25%] sm:h-120 lg:h-140"
           />
         </Reveal>
 
@@ -504,7 +504,7 @@ function HowWeWork() {
 
   return (
     <section className="bg-cream px-5 pb-16 sm:px-8 sm:pb-24">
-      <div className="mx-auto max-w-[1440px]">
+      <div className="mx-auto max-w-360">
         <Reveal>
           <h2 className="text-center text-3xl font-bold tracking-[-0.03em] text-ink sm:text-4xl lg:text-[2.75rem]">
             How we work
@@ -519,7 +519,7 @@ function HowWeWork() {
                   src={card.image}
                   alt={card.alt}
                   loading="lazy"
-                  className="aspect-[16/10] w-full object-cover"
+                  className="aspect-16/10 w-full object-cover"
                 />
                 <div className="flex flex-1 flex-col p-6 sm:p-8">
                   <h3 className="text-xl font-bold leading-snug tracking-[-0.02em] text-ink sm:text-2xl">
@@ -545,7 +545,7 @@ function HowWeWork() {
 function Journal() {
   return (
     <section id="journal" className="scroll-mt-24 bg-cream px-5 pb-16 sm:px-8 sm:pb-24">
-      <div className="mx-auto max-w-[1440px]">
+      <div className="mx-auto max-w-360">
         <Reveal className="flex items-end justify-between gap-4">
           <h2 className="text-3xl font-bold tracking-[-0.03em] text-ink sm:text-4xl lg:text-[2.75rem]">
             The Journal
@@ -567,7 +567,7 @@ function Journal() {
                     src={post.image}
                     alt={post.alt}
                     loading="lazy"
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    className="aspect-16/10 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />
                 </Link>
                 <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.14em] text-mauve">
@@ -597,12 +597,12 @@ function Journal() {
 function StorageTip() {
   return (
     <section className="bg-plum px-5 py-12 sm:px-8 sm:py-16">
-      <Reveal className="mx-auto flex max-w-[1440px] flex-col items-center gap-7 text-center md:flex-row md:gap-12 md:text-left">
+      <Reveal className="mx-auto flex max-w-360 flex-col items-center gap-7 text-center md:flex-row md:gap-12 md:text-left">
         <div className="flex size-44 shrink-0 items-center justify-center rounded-full bg-white/60 sm:size-52">
           <EarringIllustration />
         </div>
         <div className="max-w-2xl">
-          <h2 className="text-2xl font-bold leading-snug tracking-[-0.025em] text-ink sm:text-3xl">
+          <h2 className="text-2xl font-bold leading-snug tracking-tight text-ink sm:text-3xl">
             How should I store these earrings?
           </h2>
           <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
@@ -634,7 +634,7 @@ function Newsletter() {
 
   return (
     <section className="bg-cream px-4 pb-8 pt-16 sm:px-6 sm:pt-20 lg:px-8">
-      <div className="relative mx-auto flex min-h-[420px] max-w-[1440px] items-center justify-center overflow-hidden rounded-2xl sm:min-h-[500px]">
+      <div className="relative mx-auto flex min-h-105 max-w-360 items-center justify-center overflow-hidden rounded-2xl sm:min-h-125">
         <img
           src="/images/wedding/ruby-gold-bridal-set.jpg"
           alt="Model wearing a ruby red and gold bridal choker set"
@@ -706,7 +706,7 @@ function TrustFeatures() {
 
   return (
     <section className="bg-cream px-5 pb-16 sm:px-8 sm:pb-20">
-      <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-360 grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {features.map(({ Icon, title, text, href }, index) => {
           const content = (
             <>
