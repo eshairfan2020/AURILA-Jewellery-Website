@@ -17,7 +17,7 @@ const ACCORDIONS = [
   {
     title: 'Shipping',
     content:
-      'Complimentary insured shipping on every order, dispatched within two business days. Express and international options are available at checkout, and every parcel is signature-required.',
+      'Delivery charges are PKR 300 for Cash on Delivery orders. Orders are dispatched within two business days, and every parcel is signature-required.',
   },
   {
     title: 'Returns',
@@ -592,7 +592,7 @@ function ProductView({ product }) {
 
               <p className="flex items-center gap-2 text-xs text-ink-soft">
                 <Truck size={14} className="text-gold" aria-hidden="true" />
-                Complimentary insured shipping · dispatched within 2 business days
+                PKR 300 delivery charges on Cash on Delivery · dispatched within 2 business days
               </p>
             </motion.div>
 

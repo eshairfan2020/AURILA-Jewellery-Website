@@ -20,8 +20,8 @@ const HELP_LINKS = [
 ]
 
 const ABOUT_LINKS = [
+  { label: 'Home', to: '/#journal' },
   { label: 'Our Story', to: '/about' },
-  { label: 'Journal', to: '/#journal' },
   { label: 'Our Collections', to: '/shop' },
   { label: 'Ask Ember', to: '/ai-stylist' },
 ]

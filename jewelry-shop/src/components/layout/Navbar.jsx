@@ -11,7 +11,7 @@ import { cn } from '../../utils/cn'
 import CartDrawer from './CartDrawer'
 
 const LINKS = [
-  { label: 'Journal', to: '/#journal' },
+  { label: 'Home', to: '/#journal' },
   { label: 'Our story', to: '/about' },
   { label: 'AI Stylist', to: '/ai-stylist' },
 ]
@@ -31,7 +31,7 @@ const MOBILE_LINKS = [
   { label: 'Rings', to: '/shop?category=rings' },
   { label: 'Bracelets', to: '/shop?category=bracelets' },
   { label: 'Bridal sets', to: '/shop?category=bridal' },
-  { label: 'Journal', to: '/#journal' },
+  { label: 'Home', to: '/#journal' },
   { label: 'Our story', to: '/about' },
   { label: 'AI Stylist', to: '/ai-stylist' },
   { label: 'Contact', to: '/contact' },

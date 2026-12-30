@@ -4,7 +4,7 @@ import { Banknote, Landmark, Lock, ShoppingBag } from 'lucide-react'
 import { useCart } from '../context/CartContext'
 import { useToast } from '../context/ToastContext'
 import { formatPrice } from '../utils/format'
-import { createOrderNumber, FREE_SHIPPING_THRESHOLD, getShipping, saveOrder } from '../utils/orders'
+import { COD_DELIVERY_FEE, createOrderNumber, FREE_SHIPPING_THRESHOLD, getShipping, saveOrder } from '../utils/orders'
 import Button from '../components/ui/Button'
 import EmptyState from '../components/ui/EmptyState'
 import PageHeader from '../components/ui/PageHeader'
@@ -26,7 +26,7 @@ const PAYMENT_METHODS = [
   {
     id: 'cod',
     label: 'Cash on Delivery',
-    note: 'Pay in cash when your order arrives at your door.',
+    note: 'Pay in cash when your order arrives at your door. PKR 300 delivery charges apply.',
     Icon: Banknote,
   },
   {
@@ -62,7 +62,8 @@ export default function Checkout() {
   const [errors, setErrors] = useState({})
 
   const shipping = getShipping(subtotal)
-  const total = subtotal + shipping
+  const codFee = payment === 'cod' ? COD_DELIVERY_FEE : 0
+  const total = subtotal + shipping + codFee
 
   const updateField = (field) => (event) => {
     setForm((current) => ({ ...current, [field]: event.target.value }))
@@ -88,7 +89,8 @@ export default function Checkout() {
       createdAt: new Date().toISOString(),
       items,
       subtotal,
-      shipping,
+      shipping: shipping + codFee,
+      codFee,
       total,
       payment,
       paymentLabel: method?.label ?? payment,
@@ -415,6 +417,12 @@ export default function Checkout() {
                 <dt className="text-ink-soft">Shipping</dt>
                 <dd className="text-ink">{shipping === 0 ? 'Complimentary' : formatPrice(shipping)}</dd>
               </div>
+              {codFee > 0 && (
+                <div className="flex justify-between">
+                  <dt className="text-ink-soft">Delivery charges (Cash on Delivery)</dt>
+                  <dd className="text-ink">{formatPrice(codFee)}</dd>
+                </div>
+              )}
               <div className="mt-2 flex justify-between border-t border-blush-deep pt-4 font-display text-xl">
                 <dt>Total</dt>
                 <dd>{formatPrice(total)}</dd>

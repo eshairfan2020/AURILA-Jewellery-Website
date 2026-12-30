@@ -16,7 +16,7 @@ export const products = [
     id: 'muse-gold-bands',
     name: 'Muse Gold Band Ring',
     category: 'rings',
-    price: 420,
+    price: 300,
     images: [localRing('muse-gold-bands')],
     designs: ['Dome', 'Ribbon', 'Leaf', 'Twist', 'Open Cut-Out', 'Textured Band'],
     description:
@@ -79,7 +79,7 @@ export const products = [
     id: 'jardin-enamel-flower',
     name: 'Jardin Enamel Flower Ring',
     category: 'rings',
-    price: 380,
+    price: 350,
     images: [localRing('jardin-enamel-flower')],
     designs: ['Ruby Red', 'Blush Pink', 'Emerald Green', 'Turquoise', 'Lilac', 'Golden'],
     description:
@@ -100,7 +100,7 @@ export const products = [
     id: 'verve-gold-sculptural',
     name: 'Verve Gold Sculptural Ring',
     category: 'rings',
-    price: 420,
+    price: 300,
     images: [localRing('verve-gold-sculptural')],
     designs: ['Coil', 'Twin Leaf', 'Shell', 'Knot', 'Bow', 'Wavy Band'],
     description:
@@ -121,7 +121,7 @@ export const products = [
     id: 'lumen-pave-drop',
     name: 'Lumen Pavé Drop Ring',
     category: 'rings',
-    price: 390,
+    price: 300,
     images: [localRing('lumen-pave-drop')],
     designs: ['Heart', 'Teardrop', 'Leaf', 'Square', 'Open Band'],
     description:
@@ -206,7 +206,7 @@ export const products = [
     id: 'enamel-band-rings',
     name: 'Enamel Band Rings',
     category: 'rings',
-    price: 420,
+    price: 300,
     images: [localRing('enamel-band-rings'), localRing('enamel-band-rings-box')],
     ringNumbers: 24,
     description:
@@ -227,7 +227,7 @@ export const products = [
     id: 'emerald-cut-halo-rings',
     name: 'Emerald Cut Halo Rings',
     category: 'rings',
-    price: 650,
+    price: 300,
     images: [localRing('emerald-cut-halo-rings'), localRing('emerald-cut-halo-rings-box')],
     ringNumbers: 24,
     description:
@@ -248,7 +248,7 @@ export const products = [
     id: 'champagne-crystal-rings',
     name: 'Champagne Crystal Rings',
     category: 'rings',
-    price: 580,
+    price: 350,
     images: [localRing('champagne-crystal-rings'), localRing('champagne-crystal-rings-box')],
     ringNumbers: 24,
     description:
@@ -269,7 +269,7 @@ export const products = [
     id: 'zircon-rose-rings',
     name: 'Zircon Rose Rings',
     category: 'rings',
-    price: 480,
+    price: 400,
     images: [localRing('zircon-rose-rings'), localRing('zircon-rose-rings-box')],
     ringNumbers: 24,
     description:
@@ -290,7 +290,7 @@ export const products = [
     id: 'marble-stone-rings',
     name: 'Marble Stone Rings',
     category: 'rings',
-    price: 460,
+    price: 300,
     images: [localRing('marble-stone-rings'), localRing('marble-stone-rings-box')],
     ringNumbers: 24,
     description:
@@ -311,7 +311,7 @@ export const products = [
     id: 'enamel-statement-rings',
     name: 'Enamel Statement Rings',
     category: 'rings',
-    price: 520,
+    price: 350,
     images: [localRing('enamel-statement-rings'), localRing('enamel-statement-rings-box')],
     ringNumbers: 24,
     description:
@@ -332,7 +332,7 @@ export const products = [
     id: 'pearl-flower-dome-rings',
     name: 'Pearl Flower Dome Rings',
     category: 'rings',
-    price: 560,
+    price: 300,
     images: [localRing('pearl-flower-dome-rings'), localRing('pearl-flower-dome-rings-box')],
     ringNumbers: 24,
     description:
@@ -353,7 +353,7 @@ export const products = [
     id: 'dainty-stone-rings',
     name: 'Dainty Stone Rings',
     category: 'rings',
-    price: 390,
+    price: 250,
     images: [localRing('dainty-stone-rings'), localRing('dainty-stone-rings-box')],
     ringNumbers: 36,
     description:
@@ -438,7 +438,7 @@ export const products = [
     id: 'enamel-flower-rings',
     name: 'Enamel Flower Rings',
     category: 'rings',
-    price: 460,
+    price: 350,
     images: [localRing('enamel-flower-rings'), localRing('enamel-flower-rings-box')],
     ringNumbers: 24,
     description:
@@ -589,7 +589,7 @@ export const products = [
     id: 'eclat-drop-crystal',
     name: 'Éclat Drop Crystal Bracelet',
     category: 'bracelets',
-    price: 480,
+    price: 250,
     images: [local('eclat-drop-crystal')],
     description:
       'A fine silver-plated bead chain scattered with marquise-cut zircon drops and polished silver-tone beads. Light on the wrist and made to catch every movement.',
@@ -609,7 +609,7 @@ export const products = [
     id: 'aria-baguette-charm',
     name: 'Aria Baguette Charm Bracelet',
     category: 'bracelets',
-    price: 520,
+    price: 250,
     images: [local('aria-baguette-charm')],
     description:
       'Round and baguette zircon crystals dangle along a delicate silver-plated chain, finished with a lobster clasp. A soft shimmer for day or evening.',
@@ -626,30 +626,10 @@ export const products = [
     inStock: true,
   },
   {
-    id: 'ember-leaf-beaded',
-    name: 'Ember Leaf Beaded Bracelet',
-    category: 'bracelets',
-    price: 640,
-    images: [local('ember-leaf-beaded')],
-    description:
-      'Hand-linked gold-plated leaf plates carry rows of red, black or multicolour beads. Choose the shade that matches your mood.',
-    material: '18k Gold Plated',
-    gemstone: 'Colored Stones',
-    sizes: ['S', 'M', 'L'],
-    metalTones: ['Yellow Gold'],
-    occasions: ['festive', 'everyday'],
-    styles: ['bold'],
-    rating: 4.9,
-    reviewCount: 44,
-    featured: false,
-    newArrival: true,
-    inStock: true,
-  },
-  {
     id: 'lumina-rainbow-tennis',
     name: 'Lumina Rainbow Tennis Bracelet',
     category: 'bracelets',
-    price: 890,
+    price: 250,
     images: [local('lumina-rainbow-tennis')],
     description:
       'A gold-plated crystal line bracelet dotted with bright clusters of blue, pink, yellow and red stones. Playful colour in a fine, flexible setting.',
@@ -669,7 +649,7 @@ export const products = [
     id: 'fleur-butterfly-charm',
     name: 'Fleur Butterfly Charm Bracelet',
     category: 'bracelets',
-    price: 420,
+    price: 250,
     images: [local('fleur-butterfly-charm')],
     description:
       'Silver-plated flowers, butterflies and stars charm a slim chain, finished with a tiny bell. Personal, playful and easy to layer.',
@@ -689,7 +669,7 @@ export const products = [
     id: 'duo-heart-beaded',
     name: 'Duo Heart Beaded Bracelet',
     category: 'bracelets',
-    price: 600,
+    price: 250,
     images: [local('duo-heart-beaded')],
     description:
       'Two strands of gold-tone beads and coloured stones meet at a polished gold-plated heart. Wear it as a double wrap or a delicate duo.',
@@ -709,7 +689,7 @@ export const products = [
     id: 'rubra-oval-bead',
     name: 'Rubra Oval Bead Bracelet',
     category: 'bracelets',
-    price: 580,
+    price: 250,
     images: [local('rubra-oval-bead')],
     description:
       'Deep red oval beads alternate with warm gold-plated spacers on layered chains. Rich colour and an easy drape.',
@@ -729,7 +709,7 @@ export const products = [
     id: 'laurel-leaf-chain',
     name: 'Laurel Leaf Chain Bracelet',
     category: 'bracelets',
-    price: 450,
+    price: 300,
     images: [local('laurel-leaf-chain')],
     description:
       'A fluid row of polished gold-plated leaves linked by hand, finished with an adjustable clasp. A timeless piece that layers well with a watch.',
@@ -994,7 +974,7 @@ export const products = [
     id: 'pearl-polki-bridal-set',
     name: 'Pearl Polki Bridal Set',
     category: 'bridal',
-    price: 1650,
+    price: 1800,
     images: [localWedding('pearl-polki-bridal-set')],
     description:
       'An artificial gold-plated bridal set featuring an oval faux-pearl pendant necklace, matching chandelier earrings and a maang tikka edged with pearl drops.',
@@ -1014,7 +994,7 @@ export const products = [
     id: 'rose-gold-crystal-bridal-set',
     name: 'Rose Gold Crystal Bridal Set',
     category: 'bridal',
-    price: 1480,
+    price: 1300,
     images: [localWedding('rose-gold-crystal-bridal-set')],
     description:
       'A rose gold-plated artificial choker, drop earrings and maang tikka, each set with faux-pearl clusters and sparkling crystal halos. Soft rose light for cream or blush outfits.',
@@ -1034,7 +1014,7 @@ export const products = [
     id: 'mint-silver-bridal-set',
     name: 'Mint Silver Bridal Set',
     category: 'bridal',
-    price: 1420,
+    price: 1300,
     images: [localWedding('mint-silver-bridal-set')],
     description:
       'Silver-plated artificial necklace, earrings and maang tikka set with mint-green emerald-cut stones and clear zircon crystal flowers. Cool, refreshing colour for a day wedding.',
@@ -1054,7 +1034,7 @@ export const products = [
     id: 'crystal-silver-bridal-set',
     name: 'Crystal Silver Bridal Set',
     category: 'bridal',
-    price: 1520,
+    price: 1250,
     images: [localWedding('crystal-silver-bridal-set')],
     description:
       'A rhodium-plated artificial set in clear American diamond crystals: floral links on the necklace, teardrop halo earrings and a matching maang tikka for white and ivory outfits.',
@@ -1074,7 +1054,7 @@ export const products = [
     id: 'sapphire-gold-bridal-set',
     name: 'Sapphire Gold Bridal Set',
     category: 'bridal',
-    price: 1560,
+    price: 950,
     images: [localWedding('sapphire-gold-bridal-set')],
     description:
       'Deep sapphire-blue artificial stones in a gold-plated setting: a floral link chain necklace, rectangular drop earrings with pear dangles and a matching maang tikka.',
@@ -1094,7 +1074,7 @@ export const products = [
     id: 'pink-tourmaline-bridal-set',
     name: 'Pink Tourmaline Bridal Set',
     category: 'bridal',
-    price: 1380,
+    price: 1300,
     images: [localWedding('pink-tourmaline-bridal-set')],
     description:
       'Rose gold-plated artificial necklace, earrings and maang tikka with pear-cut pastel pink stones and tiny crystal halos. A gentle choice for a pastel lehenga or saree.',
@@ -1114,7 +1094,7 @@ export const products = [
     id: 'ruby-gold-bridal-set',
     name: 'Ruby Gold Bridal Set',
     category: 'bridal',
-    price: 1460,
+    price: 1250,
     images: [localWedding('ruby-gold-bridal-set')],
     description:
       'Square ruby-red artificial stones line a gold-plated choker edged with pearl clusters, paired with two-tier drop earrings and a neat maang tikka.',
@@ -1134,7 +1114,7 @@ export const products = [
     id: 'ruby-kundan-bridal-set',
     name: 'Ruby Kundan Bridal Set',
     category: 'bridal',
-    price: 1950,
+    price: 2000,
     images: [localWedding('ruby-kundan-bridal-set')],
     description:
       'A grand four-piece artificial bridal set: wide kundan-style choker, long statement earrings, maang tikka and a side jhoomar with ruby-red stones and red bead drops.',
@@ -1193,7 +1173,7 @@ export const products = [
     id: 'pearl-starburst-silver-set',
     name: 'Pearl Starburst Silver Set',
     category: 'bridal',
-    price: 1250,
+    price: 1600,
     images: [localWedding('pearl-starburst-silver-set')],
     description:
       'A rhodium-plated crystal choker edged with faux pearls, paired with round starburst earrings. Light and bright for a reception or engagement.',
@@ -1231,7 +1211,7 @@ export const products = [
     id: 'navratna-gold-bridal-set',
     name: 'Navratna Floral Gold Bridal Set',
     category: 'bridal',
-    price: 1880,
+    price: 2100,
     images: [localWedding('navratna-gold-bridal-set')],
     description:
       'Gold-plated artificial necklace, earrings and maang tikka with flower medallions in red, green, pink and orange stones, finished with faux pearl drops.',
@@ -1250,7 +1230,7 @@ export const products = [
     id: 'crystal-gold-bracelet-bridal-set',
     name: 'Crystal Gold Bridal Set with Bracelet',
     category: 'bridal',
-    price: 1620,
+    price: 2800,
     images: [localWedding('crystal-gold-bracelet-bridal-set')],
     description:
       'A four-piece artificial set: gold-plated crystal necklace, drop earrings, maang tikka and a matching bracelet. Clear zircon stones that catch every light.',
@@ -1269,7 +1249,7 @@ export const products = [
     id: 'rose-gold-crystal-choker-set',
     name: 'Rose Gold Crystal Choker Set',
     category: 'bridal',
-    price: 1520,
+    price: 1600,
     images: [localWedding('rose-gold-crystal-choker-set')],
     description:
       'A rose gold-plated artificial crystal choker with faux pearl drops and matching starburst earrings. A neat, bright set for the reception.',
@@ -1304,10 +1284,48 @@ export const products = [
     inStock: true,
   },
   {
+    id: 'multicolor-tikka-jhumka-set',
+    name: 'Multicolor Tikka Jhumka Set',
+    category: 'bridal',
+    price: 1000,
+    images: [localWedding('multicolor-tikka-jhumka-set')],
+    description:
+      'A gold-plated artificial tikka and jhumka earring set with multicolor stones in pink, green, orange, blue and red. The tikka has a flower medallion and pearl drops, and the jhumkas have a dome fringe.',
+    material: '22k Gold Plated',
+    gemstone: 'Colored Stones',
+    metalTones: ['Yellow Gold'],
+    occasions: ['wedding', 'festive'],
+    styles: ['traditional', 'bold'],
+    rating: 4.9,
+    reviewCount: 18,
+    featured: false,
+    newArrival: true,
+    inStock: true,
+  },
+  {
+    id: 'mint-bridal-set',
+    name: 'Mint Bridal Set',
+    category: 'bridal',
+    price: 1500,
+    images: [localWedding('mint-bridal-set')],
+    description:
+      'A gold-plated artificial necklace, earrings and maang tikka set with mint-green stones in a double-line necklace and matching maang tikka. A soft green set for a day wedding.',
+    material: '22k Gold Plated',
+    gemstone: 'Colored Stones',
+    metalTones: ['Yellow Gold'],
+    occasions: ['wedding', 'festive'],
+    styles: ['classic', 'traditional'],
+    rating: 4.8,
+    reviewCount: 16,
+    featured: false,
+    newArrival: true,
+    inStock: true,
+  },
+  {
     id: 'silver-flower-crystal-bridal-set',
     name: 'Silver Flower Crystal Bridal Set',
     category: 'bridal',
-    price: 1580,
+    price: 1200,
     images: [localWedding('silver-flower-crystal-bridal-set')],
     description:
       'Rhodium-plated artificial necklace, earrings and maang tikka with crystal flower motifs and pear drops. Cool white sparkle for an ivory or pastel outfit.',

@@ -55,7 +55,7 @@ const PICK_IDS = ['pearl-chandbali-gold-set', 'rose-gold-crystal-bridal-set', 'm
 const PICKS = PICK_IDS.map((id) => getProduct(id)).filter(Boolean)
 
 const MARQUEE_IMAGES = [
-  '/images/bracelets/ember-leaf-beaded.jpg',
+  '/images/bracelets/gold-bow-cuff.jpg',
   '/images/rings/lumen-pave-drop.jpg',
   '/images/wedding/rose-gold-crystal-bridal-set.jpg',
   '/images/bracelets/laurel-leaf-chain.jpg',
@@ -72,8 +72,8 @@ const JOURNAL_POSTS = [
       'Start with one thin band, add a little sparkle, and let your hands tell the story. Three easy ways to build a stack you will never want to take off.',
   },
   {
-    image: '/images/bracelets/ember-leaf-beaded.jpg',
-    alt: 'Gold-plated leaf bracelets with red, black and multicolour beads',
+    image: '/images/bracelets/gold-leaf-cuff.jpg',
+    alt: 'Gold-tone leaf cuff bracelet on dark marble',
     category: 'Bridal',
     date: 'November 10, 2026',
     title: 'Choosing the Perfect Bridal Set for Your Big Day',
@@ -88,34 +88,6 @@ const JOURNAL_POSTS = [
     title: 'How to Care for Your Gold-Plated Jewellery',
     excerpt:
       'Keep the shine for years with a few small habits. Store each piece dry, away from perfume, and give it a soft wipe after every wear.',
-  },
-]
-
-const STORY_YEARS = [
-  {
-    year: '2018',
-    title: 'A small collection, a big dream',
-    text: 'Sparkling Ember began with a handful of hand-picked rings and one simple idea: fine-looking jewellery should feel personal, not precious.',
-  },
-  {
-    year: '2020',
-    title: 'Our first bridal edit',
-    text: 'A friend asked for a set for her wedding. That one request grew into the bridal collection you see today, made for every celebration.',
-  },
-  {
-    year: '2022',
-    title: 'Finished by hand, checked twice',
-    text: 'We set a rule for every order: each stone is checked by hand and each piece is wrapped with care before it leaves us.',
-  },
-  {
-    year: '2024',
-    title: 'Loved across borders',
-    text: 'Orders began to travel beyond Pakistan. We added careful packaging and clear tracking so every parcel arrives safe and ready to gift.',
-  },
-  {
-    year: '2026',
-    title: 'Are the earrings suitable for weddings and events?',
-    text: 'Absolutely. Our pieces are designed for weddings, receptions and festive gatherings. They feel light enough to wear all day, with detail that holds up in every photograph.',
   },
 ]
 
@@ -522,8 +494,8 @@ function HowWeWork() {
       to: '/about',
     },
     {
-      image: '/images/bracelets/ember-leaf-beaded.jpg',
-      alt: 'Gold-plated leaf bracelets with red, black and multicolour beads on a white tray',
+      image: '/images/bracelets/gold-daisy-cuff.jpg',
+      alt: 'Gold-tone layered daisy cuff bracelet on dark marble',
       title: 'How should I store these earrings?',
       text: 'Keep them dry and separate. Store each piece in its pouch, away from perfume and moisture, and wipe it gently after wearing.',
       to: '/contact',
@@ -616,65 +588,6 @@ function Journal() {
               </article>
             </Reveal>
           ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function OurStory() {
-  const [activeYear, setActiveYear] = useState(STORY_YEARS.length - 1)
-  const story = STORY_YEARS[activeYear]
-
-  return (
-    <section className="bg-cream px-5 pb-16 sm:px-8 sm:pb-24">
-      <div className="mx-auto max-w-[1440px]">
-        <Reveal>
-          <h2 className="text-3xl font-bold tracking-[-0.03em] text-ink sm:text-4xl lg:text-[2.75rem]">
-            Our story so far
-          </h2>
-        </Reveal>
-
-        <div className="mt-8 grid gap-8 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14">
-          <Reveal className="overflow-hidden rounded-2xl bg-white">
-            <img
-              src="/images/wedding/pearl-polki-bridal-set.jpg"
-              alt="Model wearing a gold-plated pearl polki bridal set with earrings and maang tikka"
-              loading="lazy"
-              className="h-[360px] w-full object-cover object-[50%_24%] sm:h-[500px] lg:h-[560px]"
-            />
-          </Reveal>
-
-          <Reveal delay={0.08}>
-            <p className="text-5xl font-bold tracking-[-0.04em] text-gold sm:text-6xl">{story.year}</p>
-            <h3 className="mt-3 max-w-xl text-2xl font-bold leading-tight tracking-[-0.025em] text-ink sm:text-3xl lg:text-4xl">
-              {story.title}
-            </h3>
-            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink-soft">{story.text}</p>
-
-            <div className="mt-8 flex items-center justify-between gap-1 border-t border-blush-deep pt-4 sm:gap-3">
-              {STORY_YEARS.map((item, index) => (
-                <button
-                  key={item.year}
-                  type="button"
-                  onClick={() => setActiveYear(index)}
-                  aria-pressed={activeYear === index}
-                  className={`relative pb-2 text-xs font-semibold tracking-wide transition sm:text-sm ${
-                    activeYear === index ? 'text-ink' : 'text-mauve hover:text-ink'
-                  }`}
-                >
-                  {item.year}
-                  {activeYear === index && (
-                    <span className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-ink" />
-                  )}
-                </button>
-              ))}
-            </div>
-
-            <Button to="/about" variant="outline" className="mt-7">
-              Read our story
-            </Button>
-          </Reveal>
         </div>
       </div>
     </section>
@@ -840,7 +753,6 @@ export default function Home() {
       <StylingFeature />
       <HowWeWork />
       <Journal />
-      <OurStory />
       <StorageTip />
       <Newsletter />
       <TrustFeatures />

@@ -18,8 +18,8 @@ const DETAILS = [
     text: 'Rich colour, soft gold and a shape that flatters. Our sets are made to pair with lehengas, sarees and modern evening looks.',
   },
   {
-    image: '/images/bracelets/ember-leaf-beaded.jpg',
-    alt: 'Gold-plated leaf bracelets with red, black and multicolour beads',
+    image: '/images/bracelets/gold-butterfly-row-cuff.jpg',
+    alt: 'Gold-tone cuff bracelet with a row of butterflies',
     title: 'Carefully Packed',
     text: 'Each order is wrapped by hand in soft tissue and placed in a keepsake box, so it arrives safe and ready to give.',
   },
