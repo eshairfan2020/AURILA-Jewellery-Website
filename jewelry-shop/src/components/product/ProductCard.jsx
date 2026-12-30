@@ -17,7 +17,7 @@ export default function ProductCard({ product, index = 0 }) {
   const saved = has(product.id)
   const hasDiscount = product.oldPrice && product.oldPrice > product.price
 
-  const needsDesign = product.designs?.length > 0
+  const needsDesign = product.designs?.length > 0 || Boolean(product.ringNumbers)
 
   const handleAdd = () => {
     if (!product.inStock || justAdded) return
@@ -135,7 +135,13 @@ export default function ProductCard({ product, index = 0 }) {
                   className="flex items-center gap-1.5"
                 >
                   <ShoppingBag size={13} className="max-sm:hidden" aria-hidden="true" />
-                  {!product.inStock ? 'Sold Out' : needsDesign ? 'Choose Design' : 'Add to Bag'}
+                  {!product.inStock
+                    ? 'Sold Out'
+                    : product.ringNumbers
+                      ? 'Choose Number'
+                      : needsDesign
+                        ? 'Choose Design'
+                        : 'Add to Bag'}
                 </motion.span>
               )}
             </AnimatePresence>

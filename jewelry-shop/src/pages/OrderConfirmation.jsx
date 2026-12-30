@@ -150,7 +150,7 @@ export default function OrderConfirmation() {
                 <div className="flex-1">
                   <p className="text-sm text-ink">{item.name}</p>
                   <p className="mt-0.5 text-xs capitalize text-ink-soft">
-                    {item.design && `Design: ${item.design} · `}
+                    {item.design && `${item.design.startsWith('Ring ') ? '' : 'Design: '}${item.design} · `}
                     {item.size && `Size ${item.size} · `}
                     {item.metalTone && `${item.metalTone} · `}
                     Qty {item.quantity}

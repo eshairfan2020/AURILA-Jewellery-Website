@@ -80,10 +80,10 @@ export default function Wishlist() {
                   </div>
 
                   <div className="flex items-center gap-3">
-                    {product.designs?.length ? (
+                    {product.designs?.length || product.ringNumbers ? (
                       <Button variant="gold" size="sm" to={`/product/${product.id}`}>
                         <ShoppingBag size={13} aria-hidden="true" />
-                        Choose design
+                        {product.ringNumbers ? 'Choose number' : 'Choose design'}
                       </Button>
                     ) : (
                       <Button

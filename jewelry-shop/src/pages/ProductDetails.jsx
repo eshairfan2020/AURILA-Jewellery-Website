@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronDown, Heart, Minus, Plus, RotateCcw, Sparkles, Truck, X, ZoomIn, ZoomOut } from 'lucide-react'
+import { ChevronDown, ChevronLeft, ChevronRight, Heart, Minus, Plus, RotateCcw, Sparkles, Truck, X, ZoomIn, ZoomOut } from 'lucide-react'
 import { getProduct, relatedProducts } from '../data/products'
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
@@ -73,21 +73,32 @@ const MIN_ZOOM = 1
 const MAX_ZOOM = 4
 const ZOOM_STEP = 0.25
 
-/** Full-screen image viewer with zoom buttons, wheel zoom and drag to pan. */
-function ImageLightbox({ image, name, onClose }) {
+/** Full-screen image viewer with zoom buttons, wheel zoom, drag to pan and next/prev arrows. */
+function ImageLightbox({ images, index, name, onClose, onIndexChange }) {
   const [zoom, setZoom] = useState(1)
   const [offset, setOffset] = useState({ x: 0, y: 0 })
   const drag = useRef(null)
   const stageRef = useRef(null)
   useLockBodyScroll(true)
 
+  const image = images[index]
+  const total = images.length
+  const goTo = (next) => {
+    setZoom(1)
+    setOffset({ x: 0, y: 0 })
+    onIndexChange(next)
+  }
+  const step = (direction) => goTo((index + direction + total) % total)
+
   useEffect(() => {
     const onKeyDown = (event) => {
       if (event.key === 'Escape') onClose()
+      if (total > 1 && event.key === 'ArrowRight') goTo((index + 1) % total)
+      if (total > 1 && event.key === 'ArrowLeft') goTo((index - 1 + total) % total)
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [onClose])
+  }, [onClose, onIndexChange, index, total])
 
   const applyZoom = (next) => {
     const clamped = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Number(next.toFixed(2))))
@@ -139,7 +150,9 @@ function ImageLightbox({ image, name, onClose }) {
       className="fixed inset-0 z-[80] flex flex-col bg-black/95 backdrop-blur-sm"
     >
       <div className="flex items-center justify-between px-5 py-4 sm:px-8">
-        <p className="text-xs uppercase tracking-[0.22em] text-white/70">Zoom {Math.round(zoom * 100)}%</p>
+        <p className="text-xs uppercase tracking-[0.22em] text-white/70">
+          {total > 1 ? `Photo ${index + 1} / ${total}` : `Zoom ${Math.round(zoom * 100)}%`}
+        </p>
         <button
           type="button"
           onClick={onClose}
@@ -150,9 +163,10 @@ function ImageLightbox({ image, name, onClose }) {
         </button>
       </div>
 
+      <div className="relative flex flex-1 items-center justify-center overflow-hidden">
       <div
         ref={stageRef}
-        className="flex flex-1 touch-none items-center justify-center overflow-hidden px-4 pb-4"
+        className="flex h-full w-full touch-none items-center justify-center overflow-hidden px-4 pb-4"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
@@ -168,6 +182,27 @@ function ImageLightbox({ image, name, onClose }) {
             cursor: zoom > MIN_ZOOM ? 'grab' : 'default',
           }}
         />
+      </div>
+        {total > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={() => step(-1)}
+              aria-label="Previous photo"
+              className="absolute left-3 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur transition hover:bg-white/20 sm:left-6"
+            >
+              <ChevronLeft size={22} />
+            </button>
+            <button
+              type="button"
+              onClick={() => step(1)}
+              aria-label="Next photo"
+              className="absolute right-3 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur transition hover:bg-white/20 sm:right-6"
+            >
+              <ChevronRight size={22} />
+            </button>
+          </>
+        )}
       </div>
 
       <div className="flex items-center justify-center gap-3 px-5 pb-6">
@@ -217,7 +252,11 @@ function ProductView({ product }) {
   const [design, setDesign] = useState(null)
 
   const designs = product.designs?.length ? product.designs : null
-  const canAdd = product.inStock && (!designs || Boolean(design))
+  const ringNumbers = product.ringNumbers
+    ? Array.from({ length: product.ringNumbers }, (_, i) => i + 1)
+    : null
+  const needsChoice = Boolean(designs || ringNumbers)
+  const canAdd = product.inStock && (!needsChoice || Boolean(design))
 
   const related = relatedProducts(product, 4)
   const saved = has(product.id)
@@ -270,26 +309,55 @@ function ProductView({ product }) {
               ))}
             </div>
 
-            <button
-              type="button"
-              onClick={() => setLightboxOpen(true)}
-              aria-label={`Open full image of ${product.name}`}
-              className="group relative flex-1 cursor-zoom-in overflow-hidden rounded-3xl border border-blush-deep/60 bg-blush/30 text-left"
-            >
-              <img
-                src={product.images[activeImage]}
-                alt={product.name}
-                className="aspect-[4/5] size-full object-cover"
-              />
-              <span className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-1.5 rounded-full bg-blush/85 px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-ink-soft backdrop-blur transition group-hover:text-gold">
-                <ZoomIn size={12} aria-hidden="true" /> Click to view full image
-              </span>
-            </button>
+            <div className="relative flex-1">
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(true)}
+                aria-label={`Open full image of ${product.name}`}
+                className="group relative block w-full cursor-zoom-in overflow-hidden rounded-3xl border border-blush-deep/60 bg-blush/30 text-left"
+              >
+                <img
+                  src={product.images[activeImage]}
+                  alt={product.name}
+                  className="aspect-[4/5] size-full object-cover"
+                />
+                <span className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-1.5 rounded-full bg-blush/85 px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-ink-soft backdrop-blur transition group-hover:text-gold">
+                  <ZoomIn size={12} aria-hidden="true" /> Click to view full image
+                </span>
+              </button>
+              {product.images.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveImage((product.images.length + activeImage - 1) % product.images.length)
+                    }
+                    aria-label="Previous photo"
+                    className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-blush-deep bg-white/90 text-ink shadow-sm backdrop-blur transition hover:border-gold hover:text-gold"
+                  >
+                    <ChevronLeft size={20} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveImage((activeImage + 1) % product.images.length)}
+                    aria-label="Next photo"
+                    className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-blush-deep bg-white/90 text-ink shadow-sm backdrop-blur transition hover:border-gold hover:text-gold"
+                  >
+                    <ChevronRight size={20} />
+                  </button>
+                  <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-noir/80 px-3 py-1 text-[10px] tracking-[0.16em] text-white backdrop-blur">
+                    {activeImage + 1} / {product.images.length}
+                  </span>
+                </>
+              )}
+            </div>
 
             {lightboxOpen && (
               <ImageLightbox
-                image={product.images[activeImage]}
+                images={product.images}
+                index={activeImage}
                 name={product.name}
+                onIndexChange={setActiveImage}
                 onClose={() => setLightboxOpen(false)}
               />
             )}
@@ -357,6 +425,44 @@ function ProductView({ product }) {
             </motion.dl>
 
             <motion.div variants={stagger} initial="hidden" animate="show" custom={3} className="flex flex-col gap-5">
+              {ringNumbers && (
+                <fieldset>
+                  <legend className="text-[10px] uppercase tracking-[0.2em] text-mauve">
+                    Choose your ring number
+                  </legend>
+                  <p className="mt-2 text-xs leading-relaxed text-ink-soft">
+                    Look at the box photo (second photo). Each ring has a number. Pick the number of the
+                    ring you want.
+                  </p>
+                  <div className="mt-3 grid grid-cols-6 gap-2 sm:grid-cols-8">
+                    {ringNumbers.map((number) => {
+                      const option = `Ring ${number}`
+                      return (
+                        <button
+                          key={number}
+                          type="button"
+                          onClick={() => setDesign(option)}
+                          aria-pressed={design === option}
+                          aria-label={`Ring number ${number}`}
+                          className={`rounded-full border py-2 text-sm transition ${
+                            design === option
+                              ? 'border-noir bg-noir text-white'
+                              : 'border-blush-deep bg-blush text-ink hover:border-gold'
+                          }`}
+                        >
+                          {number}
+                        </button>
+                      )
+                    })}
+                  </div>
+                  {design && (
+                    <p className="mt-3 text-xs text-ink-soft">
+                      You picked <span className="font-semibold text-ink">{design}</span>.
+                    </p>
+                  )}
+                </fieldset>
+              )}
+
               {designs && (
                 <fieldset>
                   <legend className="text-[10px] uppercase tracking-[0.2em] text-mauve">
@@ -461,7 +567,13 @@ function ProductView({ product }) {
                   onClick={() => addItem(product, { quantity, size, metalTone, design })}
                   className="flex-1"
                 >
-                  {!product.inStock ? 'Sold Out' : designs && !design ? 'Select a Design' : 'Add to Bag'}
+                  {!product.inStock
+                    ? 'Sold Out'
+                    : !design && needsChoice
+                      ? ringNumbers
+                        ? 'Select a Ring Number'
+                        : 'Select a Design'
+                      : 'Add to Bag'}
                 </Button>
                 <button
                   type="button"

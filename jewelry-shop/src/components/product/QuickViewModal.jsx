@@ -18,6 +18,10 @@ function QuickViewPanel({ product, onClose }) {
   const [quantity, setQuantity] = useState(1)
   const [design, setDesign] = useState(null)
   const designs = product.designs?.length ? product.designs : null
+  const ringNumbers = product.ringNumbers
+    ? Array.from({ length: product.ringNumbers }, (_, i) => i + 1)
+    : null
+  const needsChoice = Boolean(designs || ringNumbers)
   const saved = has(product.id)
 
   return (
@@ -46,6 +50,39 @@ function QuickViewPanel({ product, onClose }) {
           <dd className="mt-1 text-ink">{product.gemstone}</dd>
         </div>
       </dl>
+
+      {ringNumbers && (
+        <fieldset>
+          <legend className="text-[10px] uppercase tracking-[0.2em] text-mauve">
+            Choose your ring number
+          </legend>
+          <p className="mt-1 text-xs leading-relaxed text-ink-soft">
+            Pick the number printed on the ring in the box photo. Open the product page to see the
+            box photo.
+          </p>
+          <div className="mt-2 grid grid-cols-8 gap-1.5">
+            {ringNumbers.map((number) => {
+              const option = `Ring ${number}`
+              return (
+                <button
+                  key={number}
+                  type="button"
+                  onClick={() => setDesign(option)}
+                  aria-pressed={design === option}
+                  aria-label={`Ring number ${number}`}
+                  className={`rounded-full border py-1.5 text-xs transition ${
+                    design === option
+                      ? 'border-noir bg-noir text-white'
+                      : 'border-blush-deep bg-blush text-ink hover:border-gold'
+                  }`}
+                >
+                  {number}
+                </button>
+              )
+            })}
+          </div>
+        </fieldset>
+      )}
 
       {designs && (
         <fieldset>
@@ -106,13 +143,19 @@ function QuickViewPanel({ product, onClose }) {
       <div className="mt-1 flex flex-col gap-3">
         <Button
           variant="gold"
-          disabled={!product.inStock || (designs && !design)}
+          disabled={!product.inStock || (needsChoice && !design)}
           onClick={() => {
             addItem(product, { quantity, design })
             onClose()
           }}
         >
-          {!product.inStock ? 'Sold Out' : designs && !design ? 'Select a Design' : 'Add to Bag'}
+          {!product.inStock
+            ? 'Sold Out'
+            : needsChoice && !design
+              ? ringNumbers
+                ? 'Select a Ring Number'
+                : 'Select a Design'
+              : 'Add to Bag'}
         </Button>
         <Button
           variant="outline"
